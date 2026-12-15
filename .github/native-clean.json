@@ -58,7 +58,7 @@
     "verified_at": "2026-12-05T19:03:35Z"
   },
   "caller": "native-clean.yml",
-  "candidate_workflow_blob": "cd30afdd27932f3582d9826d25c2e78d5d1c0065",
+  "candidate_workflow_blob": "6cb24ef7883dfa0eab87454a2867aafb10c83ae6",
   "integrator_ids": [
     22598785
   ],
@@ -83,7 +83,7 @@
           "Classify exact candidate and verify full baseline"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "cd30afdd27932f3582d9826d25c2e78d5d1c0065",
+        "workflow_blob": "6cb24ef7883dfa0eab87454a2867aafb10c83ae6",
         "workflow_id": 437551179,
         "allowed_skipped_steps": [
           "Retain Markdown-only validation evidence",
@@ -114,7 +114,7 @@
           "Retain independent worldgen diagnostic evidence"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "cd30afdd27932f3582d9826d25c2e78d5d1c0065",
+        "workflow_blob": "6cb24ef7883dfa0eab87454a2867aafb10c83ae6",
         "workflow_id": 437551179
       }
     ],
