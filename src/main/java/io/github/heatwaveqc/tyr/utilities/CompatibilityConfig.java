@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class CompatibilityConfig {
     private CompatibilityConfig() {}
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY;
+    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK;
     static {
         var b = new ModConfigSpec.Builder();
         CHARM_RECIPE = b.comment("Enable lossless single-effect Apotheosis potion charm crafting.").define("charmRecipe", false);
@@ -15,8 +15,11 @@ public final class CompatibilityConfig {
         STORAGE = b.comment("Protect item-embedded storage; pack tags define additional risky items.").define("storageSafety", false);
         FLASK = b.comment("Prevent single-bottle consumers from destroying multi-use Neo Vitae flasks.").define("flaskProtection", false);
         QSHOP = b.comment("Use live server registry access for the exact supported Q Shop codec.").define("qshopRegistryCodec", false);
+        INVENTORY_BOOK = b.comment("Skip the transparent Improvable Skills inventory button draw to preserve queued tooltip text (client only).")
+                .define("inventoryBookFix", false);
         SPEC = b.build();
     }
+    public static boolean inventoryBookFix() { return SPEC.isLoaded() && INVENTORY_BOOK.get(); }
     public static boolean charmRecipe() { return SPEC.isLoaded() && CHARM_RECIPE.get(); }
     public static boolean charmRepair() { return SPEC.isLoaded() && CHARM_REPAIR.get(); }
     public static boolean evilcraftCapture() { return SPEC.isLoaded() && EVILCRAFT.get(); }

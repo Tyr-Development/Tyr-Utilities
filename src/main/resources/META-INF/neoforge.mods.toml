@@ -34,3 +34,5 @@ config="tyr_utilities_storage.mixins.json"
 config="tyr_utilities_charms.mixins.json"
 [[mixins]]
 config="tyr_utilities_capture.mixins.json"
+[[mixins]]
+config="tyr_utilities_inventory_book.mixins.json"

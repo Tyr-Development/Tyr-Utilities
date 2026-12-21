@@ -86,6 +86,16 @@ def loader_versions(path):
 
 # Original donor ABI assertions adapted to standalone provider paths.
 TARGETS = {
+    "improvable-skills": {
+        "org.zeith.improvableskills.ImprovableSkills": [
+            "public static final org.zeith.improvableskills.proxy.ISServer PROXY;"],
+        "org.zeith.improvableskills.proxy.ISClient": [
+            "private net.minecraft.client.gui.components.Button openSkills;",
+            "Button.setAlpha:(F)V", "renderInventory(", "GuiGraphics.renderItem:"],
+        "org.zeith.improvableskills.client.gui.base.GuiCustomButton": [
+            "public void renderWidget(net.minecraft.client.gui.GuiGraphics, int, int, float);",
+            "GuiGraphics.setColor:(FFFF)V", "GuiGraphics.drawCenteredString:"],
+    },
     "goety": {
         "com.Polarice3.Goety.common.blocks.entities.SoulAbsorberBlockEntity": ["canPlaceItemThroughFace(", "getRecipes(", "placeItem("],
         "com.Polarice3.Goety.common.blocks.entities.ModBlockEntities": ["SOUL_ABSORBER"],

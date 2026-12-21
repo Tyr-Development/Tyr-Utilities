@@ -21,7 +21,8 @@ class ExactProviderMixinPluginTest {
     }
     @Test void allDeclaredFeatureGatesRejectMissingOrDifferentVersions() {
         for (var plugin : java.util.List.of(new FlasksMixinPlugin(), new QshopMixinPlugin(),
-                new StorageMixinPlugin(), new CharmsMixinPlugin(), new CaptureMixinPlugin())) {
+                new StorageMixinPlugin(), new CharmsMixinPlugin(), new CaptureMixinPlugin(),
+                new InventoryBookMixinPlugin())) {
             for (var required : plugin.requirements().values()) {
                 assertTrue(ExactProviderMixinPlugin.supports(required, required));
                 for (String id : required.keySet()) {
@@ -34,6 +35,11 @@ class ExactProviderMixinPluginTest {
                 }
             }
         }
+    }
+    @Test void inventoryBookHooksRequireTheSameReviewedClientProvider() {
+        var provider = Map.of("improvableskills", "21.0.2");
+        assertEquals(Map.of("InventoryBookAccess", provider, "InventoryBookDrawMixin", provider),
+                new InventoryBookMixinPlugin().requirements());
     }
     @Test void candidateCaptureAndFlaskGatesRejectLegacyVersions() {
         var capture = new CaptureMixinPlugin().requirements();

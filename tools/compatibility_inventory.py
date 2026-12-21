@@ -135,7 +135,7 @@ def source_inventory(java):
         identity = ".".join(path.relative_to(java).with_suffix("").parts)
         package, simple = identity.rsplit(".", 1)
         require(re.search(r'\bpackage\s+' + re.escape(package) + r'\s*;', masked)
-                and re.search(r'\bclass\s+' + re.escape(simple) + r'\b', masked),
+                and re.search(r'\b(?:class|interface)\s+' + re.escape(simple) + r'\b', masked),
                 "Source class/package identity mismatch: " + identity)
         if is_plugin:
             plugins.add(identity)
