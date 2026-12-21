@@ -8,10 +8,11 @@ The first-pass TMM #1035 candidate lock retains the original source for unchange
 
 ## Optional compatibility configuration
 
-All eight additional features default to false in `tyr-utilities-compatibility.toml` (common config); align client and server settings and restart after changes. Enable only after reviewing the exact provider versions and removing the equivalent legacy Economy hooks in a coordinated consumer cutover. The mixin gates require the reviewed native loader versions; the source ABI audit checks those versions against the locked JARs. No claim of provider-present gameplay acceptance. 
+Compatibility features default to false in `tyr-utilities-compatibility.toml` (common config). Align client and server settings and restart after changes. Check the exact provider versions before enabling a feature. For features transferred from Economy, remove the corresponding legacy hooks during consumer cutover. The mixin gates require the reviewed native loader versions. The source ABI audit checks those versions against the locked JARs.
 
 | Switch | Behavior |
 |---|---|
+| `inventoryBookFix` | Client only. Prevents the transparent Improvable Skills 21.0.2 inventory button from hiding pending tooltip text. Keeps the separately drawn icon and click target. |
 | `storageSafety` | Destination-scoped anti-nesting guards; consumer supplies legacy TMM classification tags and Ars Elemental data override if needed. |
 | `flaskProtection` | Protects multi-use Neo Vitae flasks from single-bottle Iron's and Occultism consumers. |
 | `qshopRegistryCodec` | QShop live server registry access. |
@@ -24,6 +25,12 @@ All eight additional features default to false in `tyr-utilities-compatibility.t
 Original donor files and exact provenance remain under `design/migration-inputs/economy-1532aef/`. No pack-specific tag lists, economy implementation or Library dependency are shipped in this port. Release and consumer QA remain separate.
 
 ---
+
+### Inventory book verification
+
+[Utilities #45](https://github.com/Tyr-Development/Tyr-Utilities/issues/45) follows the [TMM #507 client test](https://github.com/Tyr-Development/Too-Much-Magic-Modpack/issues/507#issuecomment-7927640222). The lock records the [TMM provider pin](https://github.com/Tyr-Development/Too-Much-Magic-Modpack/blob/c133a649af05fa726f75bc576c268d1e0caeda11/mods/improvable-skills.pw.toml) and SHA-512 of the matching JAR. Only the two client hooks require that exact Improvable Skills version. FTB is an example consumer.
+
+To verify the integrated fix, remove the temporary fix and trace JARs, disable both diagnostic resource packs, set `inventoryBookFix = true` and restart. Hover Night, Rain and Claim Manager in the player inventory without holding Ctrl. Check complete labels, Shift help, ordinary item text, and the book icon and hover. Confirm a locked shortcut stays locked and an unlocked one opens the book. Reopen the inventory to check the new button instance.
 
 ## Historical TMM Safe Spawn — #850 / #851
 

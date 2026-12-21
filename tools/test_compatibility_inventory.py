@@ -48,6 +48,25 @@ class CompatibilityInventoryTest(unittest.TestCase):
         return verify_inventory(self.root, {"provider": {"native": "1"}},
                                 {"provider": {"native.First": [], "native.Second": []}})
 
+    def test_client_accessor_still_requires_a_matching_provider(self):
+        self.put(GATED_PACKAGE + ".First",
+                 'import native.FirstTarget; @Mixin(value = FirstTarget.class, remap = false) public interface First {}')
+        self.configure([], ["First"])
+        with self.assertRaisesRegex(ValueError, "No reviewed native target ABI"):
+            self.verify()
+        self.put(GATED_PACKAGE + ".First", '@Mixin(targets="native.First") public interface First {}')
+        self.assertEqual({"native": "1"}, self.verify()[GATED_PACKAGE + ".First"])
+        self.gates('Map.entry("First", Map.of())')
+        with self.assertRaisesRegex(ValueError, "Missing target provider gate"):
+            self.verify()
+
+    def test_inventory_book_is_client_only(self):
+        resources = Path(__file__).resolve().parents[1] / "src/main/resources"
+        config = json.loads((resources / "tyr_utilities_inventory_book.mixins.json").read_text())
+        self.assertCountEqual(["InventoryBookAccess", "InventoryBookDrawMixin"], config["client"])
+        self.assertFalse(config.get("mixins"))
+        self.assertFalse(config.get("server"))
+
     def test_extension_without_count_change(self):
         before = self.verify()
         self.put(GATED_PACKAGE + ".Second", 'import native.Second; @Mixin(Second.class) public class Second {}')
