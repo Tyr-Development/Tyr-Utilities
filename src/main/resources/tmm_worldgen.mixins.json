@@ -4,7 +4,8 @@
   "package": "io.github.heatwaveqc.tmm.worldgen.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "RestoreInfinityFluidPickerMixin"
+    "RestoreInfinityFluidPickerMixin",
+    "PreserveInfinityTemperatureSeedMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -42,8 +42,14 @@ public final class InfinityRouterPack {
                     }
                     for(var mod:info.getMods()) ids.add(mod.getModId());
                 }
-                byte[] router=InfinityRouter.generate(contract,files,ids);
-                consumer.accept(createPack(router));
+                Map<ResourceLocation,byte[]> data;
+                if(contract.has("terrain") && contract.get("terrain").getAsString().equals("lithosphere")) {
+                    data=LithosphereRouter.generate(contract,files,ids);
+                } else {
+                    data=Map.of(RESOURCE,InfinityRouter.generate(contract,files,ids));
+                }
+                byte[] router=data.get(RESOURCE);
+                consumer.accept(createPack(data));
                 org.slf4j.LoggerFactory.getLogger("Tyr/InfinityRouter").info("TYR_INFINITY_ROUTER_READY {}",InfinityRouter.semanticDigest(router));
             } catch(IOException|RuntimeException e) {
                 throw new IllegalStateException("Enabled Infinity Cave compatibility failed before registry loading; verify exact provider pins and config",e);
@@ -51,8 +57,8 @@ public final class InfinityRouterPack {
         });
     }
 
-    static Pack createPack(byte[] bytes) {
-        byte[] snapshot=bytes.clone();
+    static Pack createPack(Map<ResourceLocation,byte[]> data) {
+        var snapshot=Map.copyOf(data);
         var location=new PackLocationInfo(ID,Component.literal("Tyr Infinity Cave compatibility"),PackSource.BUILT_IN,Optional.empty());
         var supplier=new Pack.ResourcesSupplier() {
             public PackResources openPrimary(PackLocationInfo info) {return new MemoryResources(info,snapshot);}
@@ -65,21 +71,29 @@ public final class InfinityRouterPack {
 
     /** No generated upstream data is written to disk, even on reload. */
     private static final class MemoryResources extends AbstractPackResources {
-        private final byte[] bytes;
-        MemoryResources(PackLocationInfo location,byte[] bytes){super(location);this.bytes=bytes;}
+        private final Map<ResourceLocation,byte[]> data;
+        MemoryResources(PackLocationInfo location,Map<ResourceLocation,byte[]> data){super(location);this.data=data;}
         @Override public IoSupplier<InputStream> getRootResource(String... elements) {
             return elements.length==1&&elements[0].equals("pack.mcmeta") ? ()->new ByteArrayInputStream(META) : null;
         }
         @Override public IoSupplier<InputStream> getResource(PackType type,ResourceLocation id) {
-            return type==PackType.SERVER_DATA&&id.equals(RESOURCE) ? ()->new ByteArrayInputStream(bytes) : null;
+            byte[] bytes=data.get(id);
+            return type==PackType.SERVER_DATA&&bytes!=null ? ()->new ByteArrayInputStream(bytes) : null;
         }
         @Override public void listResources(PackType type,String namespace,String path,ResourceOutput output) {
-            if(type==PackType.SERVER_DATA&&namespace.equals(RESOURCE.getNamespace())&&
-                    (path.isEmpty()||RESOURCE.getPath().equals(path)||RESOURCE.getPath().startsWith(path+"/")))
-                output.accept(RESOURCE,()->new ByteArrayInputStream(bytes));
+            if(type!=PackType.SERVER_DATA) return;
+            data.forEach((id,bytes)->{
+                if(namespace.equals(id.getNamespace()) && (path.isEmpty() || id.getPath().equals(path)
+                        || id.getPath().startsWith(path+"/"))) {
+                    output.accept(id,()->new ByteArrayInputStream(bytes));
+                }
+            });
         }
         @Override public Set<String> getNamespaces(PackType type) {
-            return type==PackType.SERVER_DATA?Set.of(RESOURCE.getNamespace()):Set.of();
+            if(type!=PackType.SERVER_DATA) return Set.of();
+            var namespaces=new HashSet<String>();
+            data.keySet().forEach(id->namespaces.add(id.getNamespace()));
+            return Set.copyOf(namespaces);
         }
         @Override public void close() {}
     }
