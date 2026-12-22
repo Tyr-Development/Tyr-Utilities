@@ -101,6 +101,10 @@ final class LithosphereRouter {
         if("noise".equals(field)) return id.equals("minecraft:temperature") ? new JsonPrimitive(TEMPERATURE) : value;
         if(!id.startsWith("minecraft:")||"type".equals(field)) return value;
         String suffix=id.substring("minecraft:".length());
+        // Some arguments (notably shift_a/shift_b's minecraft:offset) are noise
+        // keys. Only clone entries actually present in the density registry.
+        var source=ResourceLocation.fromNamespaceAndPath("minecraft",DENSITY+suffix+".json");
+        if(vanilla.getResource(PackType.SERVER_DATA,source)==null) return value;
         var dest=ResourceLocation.parse("tyr_utilities:"+DENSITY+"infinity/"+suffix+".json");
         if(!files.containsKey(dest)) put(dest,isolate(original(DENSITY+suffix+".json"),""));
         return new JsonPrimitive(PREFIX+suffix);

@@ -75,6 +75,9 @@ public final class InfinityRouterTest {
         for(String key:List.of("continents","erosion","depth","ridges","offset"))
             assertTrue(data.containsKey(ResourceLocation.parse("tyr_utilities:worldgen/density_function/infinity/overworld/"+key+".json")),key);
         assertTrue(data.containsKey(ResourceLocation.parse("tyr_utilities:worldgen/noise/infinity_temperature.json")));
+        var shift=ResourceLocation.parse("tyr_utilities:worldgen/density_function/infinity/shift_x.json");
+        assertTrue(new String(data.get(shift),java.nio.charset.StandardCharsets.UTF_8).contains("\"minecraft:offset\""));
+        assertFalse(data.containsKey(ResourceLocation.parse("tyr_utilities:worldgen/density_function/infinity/offset.json")));
         try(var pack=InfinityRouterPack.createPack(data).open()) {
             var type=net.minecraft.server.packs.PackType.SERVER_DATA;
             assertEquals(Set.of("minecraft","infinity_cave","tyr_utilities"),pack.getNamespaces(type));

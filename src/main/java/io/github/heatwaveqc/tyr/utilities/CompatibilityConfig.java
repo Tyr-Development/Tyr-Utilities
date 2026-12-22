@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class CompatibilityConfig {
     private CompatibilityConfig() {}
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK;
+    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS;
     static {
         var b = new ModConfigSpec.Builder();
         CHARM_RECIPE = b.comment("Enable lossless single-effect Apotheosis potion charm crafting.").define("charmRecipe", false);
@@ -17,8 +17,11 @@ public final class CompatibilityConfig {
         QSHOP = b.comment("Use live server registry access for the exact supported Q Shop codec.").define("qshopRegistryCodec", false);
         INVENTORY_BOOK = b.comment("Skip the transparent Improvable Skills inventory button draw to preserve queued tooltip text (client only).")
                 .define("inventoryBookFix", false);
+        PEARL_TICKETS = b.comment("Prevent VanillaBackport 1.2.2 ender pearls from force-loading chunks.")
+                .define("disableBackportPearlTickets", false);
         SPEC = b.build();
     }
+    public static boolean disableBackportPearlTickets() { return SPEC.isLoaded() && PEARL_TICKETS.get(); }
     public static boolean inventoryBookFix() { return SPEC.isLoaded() && INVENTORY_BOOK.get(); }
     public static boolean charmRecipe() { return SPEC.isLoaded() && CHARM_RECIPE.get(); }
     public static boolean charmRepair() { return SPEC.isLoaded() && CHARM_REPAIR.get(); }
