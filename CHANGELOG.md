@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4-dev — next TMM test build
+
+- Allow empty vanilla chest items in shulkers while keeping loaded containers and shulkers protected. Includes the integrated inventory book, pearl and world generation compatibility changes.
+- Gameplay verification remains pending on the next authorized pack build.
+
 ## 0.1.3-dev
 
 - Safe Spawn defaults to surface biome exclusion, with explicit underground search and legacy full-height compatibility.
