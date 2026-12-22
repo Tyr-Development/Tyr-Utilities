@@ -245,6 +245,22 @@
       ],
       "compile": false,
       "sourceBlob": "f778b4e8ff880090cf5743e540c8fc6472ed2c54"
+    },
+    {
+      "slug": "vanilla-backport",
+      "filename": "VanillaBackport-neoforge-1.21.1-1.2.2.jar",
+      "algorithm": "sha256",
+      "digest": "af66aa2458f21c691b5c0feb14439e15c72e14051ed592050df1b6bf8bdeb089",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9318/571/VanillaBackport-neoforge-1.21.1-1.2.2.jar",
+        "https://edge.forgecdn.net/files/9318/571/VanillaBackport-neoforge-1.21.1-1.2.2.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "b65c9679ef3b9e518fac32b590d494ff2cfe9c1c",
+      "source": {
+        "artifact": "Git blob ID of verified publisher JAR, CurseForge file 9318571",
+        "issue": "https://github.com/Tyr-Development/Too-Much-Magic-Modpack/issues/1086"
+      }
     }
   ]
 }
