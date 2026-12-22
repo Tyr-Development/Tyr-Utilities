@@ -35,6 +35,57 @@ public final class InfinityRouterTest {
         assertThrows(IllegalArgumentException.class,()->InfinityRouter.verify(file,"0".repeat(128)));
         assertThrows(IllegalArgumentException.class,()->InfinityRouter.verify(temp.resolve("missing.jar"),"0".repeat(128)));
     }
+    @Test void lithosphereTrialDerivesClimateFromVanilla() throws Exception {
+        String root=System.getProperty("tyr.infinity.audit");
+        assumeTrue(root!=null,"Only the five-provider audit has verified cave archives");
+        Path audit=Path.of(root);
+        var contract=JsonParser.parseString(Files.readString(audit.resolve("runtime-contract.json"))).getAsJsonObject();
+        var installed=new HashMap<String,Path>();
+        var ids=Set.of("mr_lithosphere","infinity_cave","lithostitched");
+        var jar=temp.resolve("lithosphere-1.9.jar");
+        var url=java.net.URI.create("https://cdn.modrinth.com/data/iv9jp2k9/versions/U5WCfdKO/lithosphere-1.9.jar");
+        var download=url.toURL().openConnection();
+        download.setConnectTimeout(20000);
+        download.setReadTimeout(60000);
+        try(var in=download.getInputStream()) { Files.copy(in,jar); }
+        InfinityRouter.verify(jar,LithosphereRouter.SHA512);
+        for(var row:contract.getAsJsonArray("providers")) {
+            var pin=row.getAsJsonObject();
+            if(pin.get("slug").getAsString().equals("tectonic")) {
+                pin.addProperty("slug","lithosphere");
+                pin.addProperty("filename",jar.getFileName().toString());
+                pin.addProperty("sha512",LithosphereRouter.SHA512);
+                installed.put(jar.getFileName().toString(),jar);
+            } else {
+                var name=pin.get("filename").getAsString();
+                installed.put(name,audit.resolve(name));
+            }
+        }
+        contract.addProperty("terrain","lithosphere");
+        contract.addProperty("expected_semantic_sha256","5f15e4d9985f860e8d1507dcb8b7807226d87f076d1c3d9feb2ebffdae4e7dc5");
+        assertThrows(IllegalArgumentException.class,()->LithosphereRouter.generate(contract,installed,Set.of("tectonic","mr_lithosphere")));
+        assertThrows(IllegalArgumentException.class,()->LithosphereRouter.generate(contract,installed,Set.of()));
+        var data=LithosphereRouter.generate(contract,installed,ids);
+        var router=data.get(InfinityRouterPack.RESOURCE);
+        assertEquals(contract.get("expected_semantic_sha256").getAsString(),InfinityRouter.semanticDigest(router));
+        var dim=JsonParser.parseString(new String(data.get(LithosphereRouter.DIMENSION),java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        assertEquals(-128,dim.get("min_y").getAsInt());
+        assertEquals(640,dim.get("height").getAsInt());
+        assertEquals(640,dim.get("logical_height").getAsInt());
+        for(String key:List.of("continents","erosion","depth","ridges","offset"))
+            assertTrue(data.containsKey(ResourceLocation.parse("tyr_utilities:worldgen/density_function/infinity/overworld/"+key+".json")),key);
+        assertTrue(data.containsKey(ResourceLocation.parse("tyr_utilities:worldgen/noise/infinity_temperature.json")));
+        try(var pack=InfinityRouterPack.createPack(data).open()) {
+            var type=net.minecraft.server.packs.PackType.SERVER_DATA;
+            assertEquals(Set.of("minecraft","infinity_cave","tyr_utilities"),pack.getNamespaces(type));
+            var listed=new HashSet<ResourceLocation>();
+            for(var namespace:pack.getNamespaces(type)) pack.listResources(type,namespace,"",(id,stream)->listed.add(id));
+            assertEquals(data.keySet(),listed);
+            for(var row:data.entrySet())
+                try(var in=pack.getResource(type,row.getKey()).get()){ assertArrayEquals(row.getValue(),in.readAllBytes()); }
+        }
+        System.out.println("LITHOSPHERE_ROUTER_PASS resources="+data.size()+" hash="+InfinityRouter.semanticDigest(router));
+    }
     @Test void nativeGeneratedPackPrecedence() throws Exception {
         String root=System.getProperty("tyr.infinity.audit");
         assumeTrue(root!=null,"Only the exact five-provider audit runs native generation");

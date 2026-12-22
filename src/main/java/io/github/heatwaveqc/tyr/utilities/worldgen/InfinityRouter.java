@@ -122,6 +122,13 @@ public final class InfinityRouter {
     }
     /** The consumer supplies every exact provider path; loaded-file resolution is the adapter's responsibility. */
     public static byte[] generate(JsonObject contract,Map<String,Path> installed,Set<String> loadedIds) throws IOException {
+        var paths=verifiedProviders(contract,installed,loadedIds,"tectonic");
+        require(!loadedIds.contains("mr_lithosphere"),"conflicting terrain providers");
+        return generateTectonic(contract,paths);
+    }
+
+    static Map<String,Path> verifiedProviders(JsonObject contract,Map<String,Path> installed,
+                                              Set<String> loadedIds,String terrain) throws IOException {
         require(contract.get("schema").getAsInt()==1&&contract.get("minecraft").getAsString().equals("1.21.1")&&contract.get("neoforge").getAsString().equals("21.1.265"),"unsupported contract");
         require(contract.get("target").getAsString().equals(TARGET)&&contract.get("transition").equals(JsonParser.parseString("[-64,-48]")),"unreviewed target/transition");
         require(Collections.disjoint(loadedIds,EXCLUSIONS),"unsupported Tectonic conditional overlay provider");
@@ -132,7 +139,14 @@ public final class InfinityRouter {
             Path file=installed.get(name);require(file!=null,"missing loaded provider "+name);
             verify(file,p.get("sha512").getAsString()); paths.put(slug,file);
         }
-        require(paths.keySet().equals(SLUGS),"unreviewed provider set");
+        var expected=new HashSet<>(SLUGS);
+        expected.remove("tectonic");
+        expected.add(terrain);
+        require(paths.keySet().equals(expected),"unreviewed provider set");
+        return paths;
+    }
+
+    private static byte[] generateTectonic(JsonObject contract,Map<String,Path> paths) throws IOException {
         JsonObject infinity,tectonic;
         try(var z=new ZipFile(paths.get("infinity-cave").toFile())) {
             infinity=read(z,"resourcepacks/infinity_cave/"+TARGET);
@@ -149,6 +163,10 @@ public final class InfinityRouter {
             }
         }
         JsonObject settings=makeSettings(infinity,tectonic);
+        return checkedBytes(contract,settings);
+    }
+
+    static byte[] checkedBytes(JsonObject contract,JsonObject settings) {
         byte[] bytes=canonical(settings).getBytes(StandardCharsets.UTF_8);
         String expected=contract.get("expected_semantic_sha256").getAsString();
         require(expected.matches("[0-9a-f]{64}")&&digest(bytes,"SHA-256").equals(expected),"generated router semantic digest mismatch");
