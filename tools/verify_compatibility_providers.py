@@ -86,6 +86,15 @@ def loader_versions(path):
 
 # Original donor ABI assertions adapted to standalone provider paths.
 TARGETS = {
+    "vanilla-backport": {
+        "com.blackgear.vanillabackport.common.api.modules.ender_pearl_persistance.EnderPearlLoaderModule": [
+            "public static long placeEnderPearlTicket(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.ChunkPos);",
+            "ServerChunkCache.addRegionTicket:", "TicketType.timeout:()J", "ENDER_PEARL:",
+            "registerAndUpdateEnderPearlTicket("],
+        "com.blackgear.vanillabackport.core.mixin.common.ender_pearl_persistance.PlayerListMixin": ["EnderPearlLoaderModule.placeEnderPearlTicket:"],
+        "com.blackgear.vanillabackport.core.mixin.common.ender_pearl_persistance.ThrownEnderpearlMixin": [
+            "EnderPearlLoaderModule.placeEnderPearlTicket:", "EnderPearlLoaderModule.registerAndUpdateEnderPearlTicket:"],
+    },
     "improvable-skills": {
         "org.zeith.improvableskills.ImprovableSkills": [
             "public static final org.zeith.improvableskills.proxy.ISServer PROXY;"],
