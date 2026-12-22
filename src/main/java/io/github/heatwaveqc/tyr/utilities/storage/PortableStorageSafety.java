@@ -30,8 +30,11 @@ public final class PortableStorageSafety {
 
         // Check actual payload first: a declared external handle with an
         // embedded component is no longer known to be reference-only.
-        boolean nativeContainerPayload = source.has(DataComponents.CONTAINER)
-            || source.has(DataComponents.BUNDLE_CONTENTS);
+        // Fresh vanilla storage blocks have a CONTAINER component with no items.
+        var container = source.get(DataComponents.CONTAINER);
+        var bundle = source.get(DataComponents.BUNDLE_CONTENTS);
+        boolean nativeContainerPayload = (container != null && container.nonEmptyItems().iterator().hasNext())
+            || (bundle != null && !bundle.isEmpty());
         boolean shulker = source.getItem() instanceof BlockItem block
             && block.getBlock() instanceof ShulkerBoxBlock;
         if (nativeContainerPayload || shulker || source.is(EMBEDDED_RISK)) {
