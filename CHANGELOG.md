@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add optional Akashic Tome 1.8-30 book isolation for the equipment sync disconnect on manual extraction.
+
 ## 0.1.4-dev — next TMM test build
 
 - Allow empty vanilla chest items in shulkers while keeping loaded containers and shulkers protected. Includes the integrated inventory book, pearl and world generation compatibility changes.

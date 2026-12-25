@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class CompatibilityConfig {
     private CompatibilityConfig() {}
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS;
+    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS, AKASHIC_COPY;
     static {
         var b = new ModConfigSpec.Builder();
         CHARM_RECIPE = b.comment("Enable lossless single-effect Apotheosis potion charm crafting.").define("charmRecipe", false);
@@ -19,9 +19,12 @@ public final class CompatibilityConfig {
                 .define("inventoryBookFix", false);
         PEARL_TICKETS = b.comment("Prevent VanillaBackport 1.2.2 ender pearls from force-loading chunks.")
                 .define("disableBackportPearlTickets", false);
+        AKASHIC_COPY = b.comment("Detach the selected Akashic Tome 1.8-30 book before morphing so previous equipment snapshots remain valid.")
+                .define("akashicBookIsolation", false);
         SPEC = b.build();
     }
     public static boolean disableBackportPearlTickets() { return SPEC.isLoaded() && PEARL_TICKETS.get(); }
+    public static boolean akashicBookIsolation() { return SPEC.isLoaded() && AKASHIC_COPY.get(); }
     public static boolean inventoryBookFix() { return SPEC.isLoaded() && INVENTORY_BOOK.get(); }
     public static boolean charmRecipe() { return SPEC.isLoaded() && CHARM_RECIPE.get(); }
     public static boolean charmRepair() { return SPEC.isLoaded() && CHARM_REPAIR.get(); }
