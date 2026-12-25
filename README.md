@@ -12,6 +12,7 @@ Compatibility features default to false in `tyr-utilities-compatibility.toml` (c
 
 | Switch | Behavior |
 |---|---|
+| `akashicBookIsolation` | Akashic Tome 1.8-30. Give the selected manual its own stack so extraction cannot invalidate equipment snapshots. |
 | `inventoryBookFix` | Client only. Prevents the transparent Improvable Skills 21.0.2 inventory button from hiding pending tooltip text. Keeps the separately drawn icon and click target. |
 | `storageSafety` | Destination-scoped anti-nesting guards; consumer supplies legacy TMM classification tags and Ars Elemental data override if needed. |
 | `flaskProtection` | Protects multi-use Neo Vitae flasks from single-bottle Iron's and Occultism consumers. |
@@ -25,6 +26,12 @@ Compatibility features default to false in `tyr-utilities-compatibility.toml` (c
 Original donor files and exact provenance remain under `design/migration-inputs/economy-1532aef/`. No pack-specific tag lists, economy implementation or Library dependency are shipped in this port. Release and consumer QA remain separate.
 
 ---
+
+### Akashic Tome extraction
+
+Enable `akashicBookIsolation = true` in `config/tyr-utilities-compatibility.toml` on both sides. The standalone default is off. Akashic Tome 1.8-30 shares the selected manual with the previous Tome's contents. The hook copies it after the provider removes the original from the new contents, before the first morph write. Copying earlier would break removal by identity. This keeps the original snapshot encodable when the player drops the selected guide. No packet changes, saved inventory edits or Astral Sorcery dependency.
+
+For [TMM #306](https://github.com/Tyr-Development/Too-Much-Magic-Modpack/issues/306), verify the populated starter Tome with Astral Sorcery 2.0.3.59. Select the Ars Worn Notebook, sneak-drop it, then recover both drops. Expect one standalone manual and the Tome with all 21 other guides intact. Change slots, open another guide, rejoin and check both inventories and the server log. Repeat with a second player observing. Craft the Novice Spell Book using the extracted manual and the iron shovel, pickaxe, axe and sword. Verify one result and no extra manual. Recheck provider behavior before extending the version gate and retire the hook when upstream isolates the selected stack.
 
 ### Inventory book verification
 

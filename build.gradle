@@ -47,6 +47,7 @@ dependencies {
 }
 tasks.named('test', Test) {
     useJUnitPlatform()
+    if (tectonicAuditDir.isPresent()) exclude '**/AkashicBookIsolationTest.class'
     if (infinityRouterAudit.isPresent()) systemProperty 'tyr.infinity.audit', infinityRouterAudit.get()
     filter {
         includeTestsMatching (cavePickerAudit ? '*NativePickerControl' : (tectonicAuditDir.isPresent() ? '*TectonicRegistryControl' : '*NativeVanillaBiomeControl'))
@@ -80,6 +81,11 @@ def verifyCompileProviders = tasks.register('verifyCompileProviders', Exec) {
     commandLine python.get(), 'tools/verify_compatibility_providers.py', 'compile', verifiedProviderDir.get().asFile.absolutePath
 }
 dependencies {
+    // Exercise the real transformed morph path in ordinary unit tests only.
+    def tome = providerPins.find { it.slug == 'akashic-tome' }
+    def tomeJar = files(verifiedProviderDir.map { dir -> dir.file(tome.filename) })
+    testCompileOnly tomeJar
+    if (!tectonicAuditDir.isPresent()) testRuntimeOnly tomeJar
     compileOnly files(providerPins.findAll { it.compile }.collect { pin -> verifiedProviderDir.map { dir -> dir.file(pin.filename) } })
 }
 tasks.named('compileJava') { dependsOn verifyCompileProviders }

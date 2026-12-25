@@ -86,6 +86,12 @@ def loader_versions(path):
 
 # Original donor ABI assertions adapted to standalone provider paths.
 TARGETS = {
+    "akashic-tome": {
+        "vazkii.akashictome.MorphingHandler": [
+            "public static net.minecraft.world.item.ItemStack makeMorphedStack(net.minecraft.world.item.ItemStack, java.lang.String, boolean);",
+            "ToolContentComponent$Mutable.remove:(Lnet/minecraft/world/item/ItemStack;)V",
+            "ToolContentComponent$Mutable.toImmutable:", "ItemStack.setCount:(I)V"],
+    },
     "vanilla-backport": {
         "com.blackgear.vanillabackport.common.api.modules.ender_pearl_persistance.EnderPearlLoaderModule": [
             "public static long placeEnderPearlTicket(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.ChunkPos);",
