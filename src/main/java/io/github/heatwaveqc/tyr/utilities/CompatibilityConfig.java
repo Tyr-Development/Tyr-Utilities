@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class CompatibilityConfig {
     private CompatibilityConfig() {}
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS, AKASHIC_COPY, CULTIST_LOOT;
+    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS, AKASHIC_COPY, CULTIST_LOOT, PASTEL_BRUSHING;
     static {
         var b = new ModConfigSpec.Builder();
         CHARM_RECIPE = b.comment("Enable lossless single-effect Apotheosis potion charm crafting.").define("charmRecipe", false);
@@ -23,8 +23,11 @@ public final class CompatibilityConfig {
                 .define("akashicBookIsolation", false);
         CULTIST_LOOT = b.comment("Repair Cultist Base ominous spawner loot on the affected Discerning the Eldritch and Iron's Spells versions. Restart after changing.")
                 .define("cultistOminousLoot", true);
+        PASTEL_BRUSHING = b.comment("Restore Pastel 1.1.5.5 archaeology bonuses on completed brushes. Restart after changing.")
+                .define("pastelBrushing", true);
         SPEC = b.build();
     }
+    public static boolean pastelBrushing() { return !SPEC.isLoaded() || PASTEL_BRUSHING.get(); }
     public static boolean cultistOminousLoot() { return !SPEC.isLoaded() || CULTIST_LOOT.get(); }
     public static boolean disableBackportPearlTickets() { return SPEC.isLoaded() && PEARL_TICKETS.get(); }
     public static boolean akashicBookIsolation() { return SPEC.isLoaded() && AKASHIC_COPY.get(); }

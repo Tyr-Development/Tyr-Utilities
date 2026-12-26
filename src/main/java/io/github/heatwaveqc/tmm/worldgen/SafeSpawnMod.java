@@ -17,6 +17,7 @@ public final class SafeSpawnMod {
             io.github.heatwaveqc.tyr.utilities.compat.GoetySoulAbsorberCapability.register(bus);
         }
         bus.addListener(io.github.heatwaveqc.tyr.utilities.CultistLootPack::onAddPackFinders);
+        bus.addListener(io.github.heatwaveqc.tyr.utilities.PastelBrushing::onAddPackFinders);
         bus.addListener(EventPriority.LOWEST, io.github.heatwaveqc.tyr.utilities.worldgen.InfinityRouterPack::onAddPackFinders);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,SafeSpawnHandler::onCreateSpawn);
     }
