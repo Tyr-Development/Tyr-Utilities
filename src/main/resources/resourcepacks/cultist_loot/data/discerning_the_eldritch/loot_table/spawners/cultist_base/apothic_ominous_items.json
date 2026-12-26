@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:chest",
+  "random_sequence": "discerning_the_eldritch:spawners/cultist_base/apothic_ominous_items",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "functions": [{
+            "function": "minecraft:set_components",
+            "components": {
+              "minecraft:potion_contents": {
+                "custom_effects": [{"id": "irons_spellbooks:blight", "duration": 400}]
+              }
+            }
+          }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "functions": [{
+            "function": "minecraft:set_components",
+            "components": {
+              "minecraft:potion_contents": {
+                "custom_effects": [{"id": "irons_spellbooks:rend", "duration": 400}]
+              }
+            }
+          }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "functions": [{"function": "minecraft:set_potion", "id": "minecraft:strength"}]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "functions": [{
+            "function": "minecraft:set_components",
+            "components": {
+              "minecraft:potion_contents": {
+                "custom_effects": [{"id": "irons_spellbooks:hastened", "duration": 400}]
+              }
+            }
+          }]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type": "minecraft:item", "name": "minecraft:arrow"},
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "functions": [{"function": "minecraft:set_potion", "id": "minecraft:poison"}]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "functions": [{"function": "minecraft:set_potion", "id": "minecraft:strong_slowness"}]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fire_charge",
+          "functions": [{
+            "function": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "min": 1, "max": 3}
+          }]
+        }
+      ]
+    }
+  ]
+}
