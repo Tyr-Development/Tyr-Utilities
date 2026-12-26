@@ -86,6 +86,16 @@ def loader_versions(path):
 
 # Original donor ABI assertions adapted to standalone provider paths.
 TARGETS = {
+    "pastel": {
+        "earth.terrarium.pastel.loot.modifiers.NightArcheologyModifier": [
+            "ExtraCodecs.RESOURCE_PATH_CODEC", "PastelBlocks.WEEPING_GALA_SPRIG",
+            "PastelItems.NIGHTDEW_SPROUT", "ObjectArrayList.add:"],
+    },
+    "lootr": {
+        "noobanidus.mods.lootr.common.block.entity.LootrBrushableBlockEntity": [
+            "public boolean IBrushable$brush(long, net.minecraft.world.entity.player.Player, net.minecraft.core.Direction);",
+            "getInfoLootTable();", "hasLootAvailable:", "brushingCompleted:"],
+    },
     "akashic-tome": {
         "vazkii.akashictome.MorphingHandler": [
             "public static net.minecraft.world.item.ItemStack makeMorphedStack(net.minecraft.world.item.ItemStack, java.lang.String, boolean);",

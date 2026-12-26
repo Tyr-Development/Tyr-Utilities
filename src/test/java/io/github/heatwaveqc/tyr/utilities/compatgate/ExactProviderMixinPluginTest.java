@@ -3,6 +3,20 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 class ExactProviderMixinPluginTest {
+    @Test void pastelBrushingDoesNotRequireLootrButTheLootrHookRequiresBoth() {
+        var gates = new PastelMixinPlugin().requirements();
+        var vanilla = gates.get("PastelBrushMixin");
+        var lootr = gates.get("PastelLootrBrushMixin");
+        var pastel = Map.of("pastel", "1.1.5.5");
+        assertFalse(ExactProviderMixinPlugin.supports(vanilla, Map.of()));
+        assertFalse(ExactProviderMixinPlugin.supports(vanilla, Map.of("pastel", "1.1.5.6")));
+        assertTrue(ExactProviderMixinPlugin.supports(vanilla, pastel));
+        assertFalse(ExactProviderMixinPlugin.supports(lootr, pastel));
+        assertFalse(ExactProviderMixinPlugin.supports(lootr, Map.of("lootr", "1.21.1-1.11.38.127")));
+        assertFalse(ExactProviderMixinPlugin.supports(lootr, Map.of("pastel", "1.1.5.5", "lootr", "unknown")));
+        assertTrue(ExactProviderMixinPlugin.supports(lootr, Map.of("pastel", "1.1.5.5", "lootr", "1.21.1-1.11.38.127")));
+    }
+
     @Test void providerConjunctionFailsClosed() {
         var required = Map.of("occultism", "1.227.0", "neovitae", "1.1.54");
         assertFalse(ExactProviderMixinPlugin.supports(required, Map.of()));

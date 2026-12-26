@@ -6,6 +6,42 @@
   },
   "providers": [
     {
+      "slug": "pastel",
+      "filename": "Pastel-1.1.5.5.jar",
+      "algorithm": "sha256",
+      "digest": "33122d9a6bdeeb025d1a2a1210d035104da23c213750d13b3d10af55716a443a",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7591/337/Pastel-1.1.5.5.jar",
+        "https://edge.forgecdn.net/files/7591/337/Pastel-1.1.5.5.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "cb413a224b4f8a61fedd29b5bc684f4909bb31d9",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "4e959c2bd82bdfdfa469793702e2255b8cce7d03",
+        "path": "mods/pastel.pw.toml"
+      },
+      "publisherHashes": {
+        "sha1": "53a582520b78aebd56c9be1fd041472047dca3d3"
+      }
+    },
+    {
+      "slug": "lootr",
+      "filename": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+      "algorithm": "sha512",
+      "digest": "7496051c1ba98f8801b8eb81773d1baec16166c3d2c5682476bd6f9433f794095099cea609fd5610525edb7c450b1bacd0011a31763e91c77c9a0034c8245ca3",
+      "urls": [
+        "https://cdn.modrinth.com/data/EltpO5cN/versions/SPOrIzX8/lootr-neoforge-1.21.1-1.11.38.127.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "8e5b3bf2dea1ae34a52a8517e28fa4013cc58d99",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "4e959c2bd82bdfdfa469793702e2255b8cce7d03",
+        "path": "mods/lootr.pw.toml"
+      }
+    },
+    {
       "slug": "akashic-tome",
       "filename": "AkashicTome-1.8-30.jar",
       "algorithm": "sha512",
