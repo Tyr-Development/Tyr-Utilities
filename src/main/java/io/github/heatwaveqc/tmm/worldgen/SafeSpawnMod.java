@@ -10,6 +10,7 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod("tmm_safe_spawn")
 public final class SafeSpawnMod {
     public SafeSpawnMod(ModContainer container, net.neoforged.bus.api.IEventBus bus) {
+        bus.addListener(io.github.heatwaveqc.tyr.utilities.FeysythiaPack::onAddPackFinders);
         container.registerConfig(ModConfig.Type.COMMON, io.github.heatwaveqc.tyr.utilities.CompatibilityConfig.SPEC, "tyr-utilities-compatibility.toml");
         container.registerConfig(ModConfig.Type.SERVER,SafeSpawnConfig.SPEC,"tmm-safe-spawn-server.toml");
         if (net.neoforged.fml.ModList.get().getModContainerById("goety")

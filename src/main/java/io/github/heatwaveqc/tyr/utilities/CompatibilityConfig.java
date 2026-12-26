@@ -3,10 +3,15 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Compatibility features; keep client and server common config aligned. */
 public final class CompatibilityConfig {
     private CompatibilityConfig() {}
+    private static final ModConfigSpec.BooleanValue FEYSYTHIA;
+    public static boolean feysythia() { return !SPEC.isLoaded() || FEYSYTHIA.get(); }
+
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS, AKASHIC_COPY, CULTIST_LOOT, PASTEL_BRUSHING;
     static {
         var b = new ModConfigSpec.Builder();
+        FEYSYTHIA = b.comment("Craft Feysythia with a regular Fey Gem and stop after one fill on supported versions. Restart after changing.")
+                .define("feysythia", true);
         CHARM_RECIPE = b.comment("Enable lossless single-effect Apotheosis potion charm crafting.").define("charmRecipe", false);
         CHARM_REPAIR = b.comment("Permit ProjectE Repair Talisman to repair valid damaged potion charms.").define("charmRepair", false);
         EVILCRAFT = b.comment("Apply the consumer-provided tmm:replication_blacklist to native EvilCraft spirit consumers; missing tag fails closed.").define("evilcraftCapture", false);

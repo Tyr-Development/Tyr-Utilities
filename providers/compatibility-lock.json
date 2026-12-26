@@ -317,6 +317,43 @@
         "artifact": "Git blob ID of verified publisher JAR, CurseForge file 9318571",
         "issue": "https://github.com/Tyr-Development/Too-Much-Magic-Modpack/issues/1086"
       }
+    },
+    {
+      "slug": "masterful-botany",
+      "filename": "MasterfulBotany-1.21.1-1.0.3-NeoForge.jar",
+      "algorithm": "sha512",
+      "digest": "cd4b4ba6a4b96377cfa7c54f901bd2e91cf0206139e81da19dc3db7d715cba7ebda20a69fd380ef7495738b1aadca325e31f57c7bf5688b0a6ef38867d04e572",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9595/523/MasterfulBotany-1.21.1-1.0.3-NeoForge.jar",
+        "https://edge.forgecdn.net/files/9595/523/MasterfulBotany-1.21.1-1.0.3-NeoForge.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "8ccabf6159a89e9ed45cb5e1b908d9651adb176d",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "4e959c2bd82bdfdfa469793702e2255b8cce7d03",
+        "path": "mods/masterful-botany.pw.toml"
+      }
+    },
+    {
+      "slug": "feywild",
+      "filename": "feywild-1.21.1-5.6.4.jar",
+      "algorithm": "sha256",
+      "digest": "6e115fe731ecfd18bd6d676e052998d3a6c2e12e5c31cf101b4c77b93359c7b8",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9321/431/feywild-1.21.1-5.6.4.jar",
+        "https://edge.forgecdn.net/files/9321/431/feywild-1.21.1-5.6.4.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "a1d301e64369d886d80db7e90fcc647e5ee2a5e1",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "4e959c2bd82bdfdfa469793702e2255b8cce7d03",
+        "path": "mods/feywild.pw.toml"
+      },
+      "publisherHashes": {
+        "sha1": "e59b68dd85b92ebbdbde478ea4e52fdb8b84c9d0"
+      }
     }
   ]
 }

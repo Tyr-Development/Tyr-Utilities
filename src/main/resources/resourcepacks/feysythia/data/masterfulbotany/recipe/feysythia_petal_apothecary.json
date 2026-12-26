@@ -1,0 +1,11 @@
+{
+  "type": "botania:petal_apothecary",
+  "ingredients": [
+    {"tag": "botania:petals/yellow"},
+    {"tag": "botania:petals/yellow"},
+    {"tag": "botania:petals/purple"},
+    {"item": "feywild:fey_gem"}
+  ],
+  "reagent": {"tag": "botania:seed_apothecary_reagent"},
+  "output": {"id": "masterfulbotany:feysythia", "count": 1}
+}
