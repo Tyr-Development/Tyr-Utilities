@@ -1,10 +1,10 @@
 package io.github.heatwaveqc.tyr.utilities;
 import net.neoforged.neoforge.common.ModConfigSpec;
-/** Opt-in compatibility features; keep client and server common config aligned. */
+/** Compatibility features; keep client and server common config aligned. */
 public final class CompatibilityConfig {
     private CompatibilityConfig() {}
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS, AKASHIC_COPY;
+    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS, AKASHIC_COPY, CULTIST_LOOT;
     static {
         var b = new ModConfigSpec.Builder();
         CHARM_RECIPE = b.comment("Enable lossless single-effect Apotheosis potion charm crafting.").define("charmRecipe", false);
@@ -21,8 +21,11 @@ public final class CompatibilityConfig {
                 .define("disableBackportPearlTickets", false);
         AKASHIC_COPY = b.comment("Detach the selected Akashic Tome 1.8-30 book before morphing so previous equipment snapshots remain valid.")
                 .define("akashicBookIsolation", false);
+        CULTIST_LOOT = b.comment("Repair Cultist Base ominous spawner loot on the affected Discerning the Eldritch and Iron's Spells versions. Restart after changing.")
+                .define("cultistOminousLoot", true);
         SPEC = b.build();
     }
+    public static boolean cultistOminousLoot() { return !SPEC.isLoaded() || CULTIST_LOOT.get(); }
     public static boolean disableBackportPearlTickets() { return SPEC.isLoaded() && PEARL_TICKETS.get(); }
     public static boolean akashicBookIsolation() { return SPEC.isLoaded() && AKASHIC_COPY.get(); }
     public static boolean inventoryBookFix() { return SPEC.isLoaded() && INVENTORY_BOOK.get(); }
