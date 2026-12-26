@@ -20,6 +20,9 @@ ordering="NONE"
 side="BOTH"
 
 [[mixins]]
+config="tyr_utilities_feysythia.mixins.json"
+
+[[mixins]]
 config="tmm_worldgen.mixins.json"
 
 [[mixins]]

@@ -122,6 +122,13 @@ TARGETS = {
         "com.klikli_dev.occultism.common.container.satchel.StorageSatchelSlot": ["mayPlace(net.minecraft.world.item.ItemStack)"],
         "com.klikli_dev.occultism.common.entity.spirit.demonicpartner.DemonicPartner": ["mobInteract(net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand)"],
     },
+    "masterful-botany": {
+        "velrondevs.masterfulbotany.common.block.block_entity.flower.Feysythia": [
+            "protected void tickFlower();", "ItemStack.shrink:(I)V", "Field mana:I", "Field didWork:Z"],
+    },
+    "feywild": {
+        "com.saphienyako.feywild.item.ModItems": ["String fey_gem", "String fey_dust"],
+    },
     "botania-revived": {
         "velrondevs.botania.common.item.ItemBackedInventory": ["extends net.minecraft.world.SimpleContainer", "private final net.minecraft.world.item.ItemStack stack;", "setChanged()"],
     },
