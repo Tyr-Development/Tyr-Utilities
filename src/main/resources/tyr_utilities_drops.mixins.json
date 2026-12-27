@@ -4,7 +4,8 @@
   "package": "io.github.heatwaveqc.tyr.utilities.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "DropMergingMixin"
+    "DropMergingMixin",
+    "NaturalRegenerationMixin"
   ],
   "injectors": {
     "defaultRequire": 1
