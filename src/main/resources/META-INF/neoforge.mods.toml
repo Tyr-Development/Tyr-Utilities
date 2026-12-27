@@ -51,3 +51,5 @@ config="tyr_utilities_spellbook_recovery.mixins.json"
 config="tyr_utilities_drops.mixins.json"
 [[mixins]]
 config="tyr_utilities_leaves.mixins.json"
+[[mixins]]
+config="tyr_utilities_foliage.mixins.json"

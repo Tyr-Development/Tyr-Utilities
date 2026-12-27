@@ -21,12 +21,21 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 
 @Mod(value = "tmm_safe_spawn", dist = Dist.CLIENT)
 public final class ClientUtilities {
+    private static ModConfigSpec.BooleanValue foliageAttacks;
+
+    public static boolean foliageAttacks() {
+        return foliageAttacks != null && foliageAttacks.get();
+    }
+
     public ClientUtilities(ModContainer container, IEventBus bus) {
         var builder = new ModConfigSpec.Builder();
         var durability = builder.comment("Show remaining and maximum durability on item hover.")
                 .define("showDurability", false);
         var zoom = builder.comment("Hold the Zoom key to magnify the view. Bind it in Controls.")
                 .define("enableZoom", false);
+        var foliage = builder.comment("Attack a target behind passable foliage instead of breaking the plant.")
+                .define("foliageAttacks", false);
+        if (!ModList.get().isLoaded("swingthroughgrass")) foliageAttacks = foliage;
         var spec = builder.build();
         container.registerConfig(ModConfig.Type.CLIENT, spec, "tyr-utilities-client.toml");
 
