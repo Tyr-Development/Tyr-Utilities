@@ -55,17 +55,28 @@ class CropHarvestTest {
         assertEquals(InteractionHand.MAIN_HAND, CropHarvest.harvestHand(ItemStack.EMPTY, ItemStack.EMPTY));
     }
 
+    @Test void listenersCanExtendOnlyTheRemainingPayout() {
+        var seed = new ItemStack(Items.WHEAT_SEEDS);
+        assertTrue(CropHarvest.payout(List.of(seed), seed.copy()).isEmpty());
+
+        var plant = new ItemStack(Items.PITCHER_PLANT);
+        var payout = CropHarvest.payout(List.of(plant), ItemStack.EMPTY);
+        payout.add(plant.copy());
+        assertEquals(2, payout.stream().mapToInt(ItemStack::getCount).sum());
+    }
+
     @Test void chargeJustOneSeedEvenWithSplitDropsAndRareProduce() {
         var wheat = new ItemStack(Items.WHEAT, 3);
         var seed = new ItemStack(Items.WHEAT_SEEDS);
         var more = new ItemStack(Items.WHEAT_SEEDS, 2);
-        CropHarvest.reserveSeed(List.of(wheat, seed, more), more.copy());
+        var payout = CropHarvest.payout(List.of(wheat, seed, more), more.copy());
+        assertEquals(List.of(wheat, more), payout);
         assertEquals(3, wheat.getCount());
         assertEquals(2, seed.getCount() + more.getCount());
 
         var rare = new ItemStack(Items.POISONOUS_POTATO);
         var potatoes = new ItemStack(Items.POTATO, 5);
-        CropHarvest.reserveSeed(List.of(rare, potatoes), new ItemStack(Items.POTATO));
+        CropHarvest.payout(List.of(rare, potatoes), new ItemStack(Items.POTATO));
         assertEquals(1, rare.getCount());
         assertEquals(4, potatoes.getCount());
     }

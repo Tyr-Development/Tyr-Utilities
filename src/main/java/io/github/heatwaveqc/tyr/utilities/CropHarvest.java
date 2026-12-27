@@ -1,5 +1,6 @@
 package io.github.heatwaveqc.tyr.utilities;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -31,6 +32,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 @Mod("tmm_safe_spawn")
 public final class CropHarvest {
@@ -91,12 +93,13 @@ public final class CropHarvest {
             if (server.getBlockState(pos) != state) return;
             if (pitcher) {
                 if (!harvestPitcher(server, user, pos, state, next, seed)) return;
-            } else {
-                if (!server.setBlockAndUpdate(pos, next)) return;
-                reserveSeed(drops, seed);
-            }
+            } else if (!server.setBlockAndUpdate(pos, next)) return;
+            drops = payout(drops, pitcher ? ItemStack.EMPTY : seed);
             server.playSound(null, pos, sound.getBreakSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
-            for (var drop : drops) Block.popResource(server, pos, drop);
+            if (!drops.isEmpty()) {
+                NeoForge.EVENT_BUS.post(new HarvestDrops(server, pos, state, user, event.getHand(), drops));
+                for (var drop : drops) Block.popResource(server, pos, drop);
+            }
             user.causeFoodExhaustion(0.005F);
         }
         event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
@@ -150,13 +153,40 @@ public final class CropHarvest {
         return null;
     }
 
-    static void reserveSeed(List<ItemStack> drops, ItemStack seed) {
+    static List<ItemStack> payout(List<ItemStack> drops, ItemStack seed) {
+        var result = new ArrayList<ItemStack>(drops.size());
+        boolean reserve = !seed.isEmpty();
         for (var drop : drops) {
-            if (!drop.isEmpty() && drop.is(seed.getItem())) {
+            if (reserve && !drop.isEmpty() && drop.is(seed.getItem())) {
                 drop.shrink(1);
-                return;
+                reserve = false;
             }
+            if (!drop.isEmpty()) result.add(drop);
         }
+        return result;
+    }
+
+    /**
+     * Server-only notification after a successful right-click harvest, before delivery.
+     * The inherited state is the mature crop at its base. The world has already changed.
+     * Listeners can adjust the mutable post-seed drops here. Utilities owns delivery.
+     */
+    public static final class HarvestDrops extends BlockEvent {
+        private final ServerPlayer player;
+        private final InteractionHand hand;
+        private final List<ItemStack> drops;
+
+        private HarvestDrops(ServerLevel level, BlockPos pos, BlockState state,
+                             ServerPlayer player, InteractionHand hand, List<ItemStack> drops) {
+            super(level, pos, state);
+            this.player = player;
+            this.hand = hand;
+            this.drops = drops;
+        }
+
+        public ServerPlayer getPlayer() { return player; }
+        public InteractionHand getHand() { return hand; }
+        public List<ItemStack> getDrops() { return drops; }
     }
 
     // Interaction permission alone does not grant edit permission in an FTB claim.
