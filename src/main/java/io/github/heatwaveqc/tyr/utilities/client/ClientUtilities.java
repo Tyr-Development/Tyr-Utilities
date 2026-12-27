@@ -29,6 +29,7 @@ public final class ClientUtilities {
 
     public ClientUtilities(ModContainer container, IEventBus bus) {
         var builder = new ModConfigSpec.Builder();
+        LightOverlay.register(builder, bus);
         var durability = builder.comment("Show remaining and maximum durability on item hover.")
                 .define("showDurability", false);
         var zoom = builder.comment("Hold the Zoom key to magnify the view. Bind it in Controls.")
