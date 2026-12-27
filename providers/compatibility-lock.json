@@ -6,6 +6,26 @@
   },
   "providers": [
     {
+      "slug": "ftb-chunks-forge",
+      "filename": "ftb-chunks-neoforge-2101.1.24.jar",
+      "algorithm": "sha256",
+      "digest": "4fd569936a0dc966e114d92d98277baec6c9b8337b215a30648b63f9cb860a1f",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9594/476/ftb-chunks-neoforge-2101.1.24.jar",
+        "https://edge.forgecdn.net/files/9594/476/ftb-chunks-neoforge-2101.1.24.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "997f0f155866d5c525731a088c91a67f40131f38",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "0abdb302748e7910e20c78a0329fac29e263d965",
+        "path": "mods/ftb-chunks-forge.pw.toml"
+      },
+      "publisherHashes": {
+        "sha1": "f0d48143cc80918cf632a4c14c3ca3e974ed0457"
+      }
+    },
+    {
       "slug": "pastel",
       "filename": "Pastel-1.1.5.5.jar",
       "algorithm": "sha256",
