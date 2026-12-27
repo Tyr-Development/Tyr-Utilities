@@ -1,5 +1,6 @@
 package io.github.heatwaveqc.tyr.utilities;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,19 +29,22 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.EventHooks;
 
-/** One natural planting attempt when NeoForge has decided to discard an expired drop. */
+/** Bounded natural planting when NeoForge has decided to discard an expired drop. */
 @Mod("tmm_safe_spawn")
 public final class NaturalRegeneration {
     private static final TagKey<Item> EXCLUDED = tag("excluded");
     private static final ModConfigSpec SPEC;
     static final ModConfigSpec.BooleanValue ENABLED;
+    static final ModConfigSpec.IntValue DISPERSAL_RADIUS;
     private static final List<Group> GROUPS;
     private static boolean checkClaims;
 
     static {
         var builder = new ModConfigSpec.Builder();
-        ENABLED = builder.comment("Let one plant take root where a dropped stack expires.")
+        ENABLED = builder.comment("Let dropped plants take root at natural expiry.")
                 .define("enabled", false);
+        DISPERSAL_RADIUS = builder.comment("Leave at zero to plant only at the drop. For stacks, 1 or 2 also tries eight surrounding sites at that distance, one unit per site.")
+                .defineInRange("dispersalRadius", 0, 0, 2);
         GROUPS = List.of("saplings", "crops", "flowers", "fungi", "stalks", "aquatic", "cover").stream()
                 .map(name -> new Group(tag(name), builder.defineInRange(name + "Chance", 1.0, 0.0, 1.0)))
                 .toList();
@@ -94,11 +98,25 @@ public final class NaturalRegeneration {
         for (var group : GROUPS) {
             if (!stack.is(group.items)) continue;
             double chance = group.chance.get();
-            if (chance >= 1 || chance > 0 && level.random.nextDouble() < chance) {
-                place(drop, level, drop.blockPosition(), stack, block);
+            if (chance <= 0) return;
+            for (var pos : sites(drop.blockPosition(), DISPERSAL_RADIUS.get(), stack.getCount())) {
+                if (drop.isRemoved() || drop.getItem() != stack || stack.isEmpty()) break;
+                if (chance >= 1 || level.random.nextDouble() < chance) place(drop, level, pos, stack, block);
             }
             return;
         }
+    }
+
+    // Freeze the attempt budget before any placement consumes an item. A veto still uses one attempt.
+    static List<BlockPos> sites(BlockPos center, int radius, int count) {
+        if (count <= 0) return List.of();
+        if (radius == 0 || count == 1) return List.of(center);
+        var result = new ArrayList<BlockPos>(Math.min(count, 9));
+        for (var offset : BlockPos.spiralAround(BlockPos.ZERO, 1, Direction.EAST, Direction.SOUTH)) {
+            result.add(center.offset(offset.multiply(radius)));
+            if (result.size() == count) break;
+        }
+        return result;
     }
 
     private static void place(ItemEntity drop, ServerLevel level, BlockPos pos, ItemStack stack, Block block) {
