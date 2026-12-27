@@ -16,10 +16,11 @@ The first-pass TMM #1035 candidate lock retains the original source for unchange
 
 ## Optional compatibility configuration
 
-Compatibility features default to false in `tyr-utilities-compatibility.toml` (common config). Align client and server settings and restart after changes. Check the exact provider versions before enabling a feature. For features transferred from Economy, remove the corresponding legacy hooks during consumer cutover. The mixin gates require the reviewed native loader versions. The source ABI audit checks those versions against the locked JARs.
+The switches below use `tyr-utilities-compatibility.toml` (common config) and default to false unless specified. Align client and server settings and restart after changes. Check the exact provider versions before enabling a feature. For features transferred from Economy, remove the corresponding legacy hooks during consumer cutover. The mixin gates require the reviewed native loader versions. The source ABI audit checks those versions against the locked JARs.
 
 | Switch | Behavior |
 |---|---|
+| `spellbookRecovery` | On by default for Tombstone 9.5.6 with Curios 9.6.1+1.21.1. Recover tagged books in the first eligible active spellbook slot. [Evidence and checks](docs/SPELLBOOK-RECOVERY.md) |
 | `akashicBookIsolation` | Akashic Tome 1.8-30. Give the selected manual its own stack so extraction cannot invalidate equipment snapshots. |
 | `inventoryBookFix` | Client only. Prevents the transparent Improvable Skills 21.0.2 inventory button from hiding pending tooltip text. Keeps the separately drawn icon and click target. |
 | `storageSafety` | Destination-scoped anti-nesting guards; consumer supplies legacy TMM classification tags and Ars Elemental data override if needed. |
