@@ -1,0 +1,6 @@
+{
+  "values": [
+    "minecraft:torchflower_crop",
+    { "id": "farm_and_charm:strawberry_crop", "required": false }
+  ]
+}

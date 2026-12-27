@@ -2,8 +2,11 @@ package io.github.heatwaveqc.tyr.utilities;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -27,6 +30,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClick
 
 @Mod("tmm_safe_spawn")
 public final class CropHarvest {
+    private static final TagKey<Block> NATIVE_HARVEST = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath("tyr_utilities", "native_harvest"));
     private static final ModConfigSpec SPEC;
     static final ModConfigSpec.BooleanValue ENABLED;
     private final boolean checkClaims;
@@ -89,7 +94,7 @@ public final class CropHarvest {
         if (state.is(Blocks.COCOA) && state.getValue(CocoaBlock.AGE) == 2) return state.setValue(CocoaBlock.AGE, 0);
         if (state.is(Blocks.NETHER_WART) && state.getValue(NetherWartBlock.AGE) == 3) return state.setValue(NetherWartBlock.AGE, 0);
         // Only reset simple age-only crops. Other properties may represent a second half or persistent state.
-        if (state.getBlock() instanceof CropBlock crop && !state.is(Blocks.TORCHFLOWER_CROP)
+        if (state.getBlock() instanceof CropBlock crop && !state.is(NATIVE_HARVEST)
                 && !state.hasBlockEntity() && state.getProperties().size() == 1 && crop.isMaxAge(state)) {
             return crop.getStateForAge(0);
         }
