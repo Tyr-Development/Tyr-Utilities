@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
+import net.minecraft.world.level.block.PitcherCropBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -36,7 +38,14 @@ class CropHarvestTest {
         assertNull(CropHarvest.replant(wart.setValue(NetherWartBlock.AGE, 2)));
         assertEquals(wart, CropHarvest.replant(wart.setValue(NetherWartBlock.AGE, 3)));
         assertNull(CropHarvest.replant(Blocks.SWEET_BERRY_BUSH.defaultBlockState()));
-        assertNull(CropHarvest.replant(Blocks.PITCHER_CROP.defaultBlockState()));
+    }
+
+    @Test void onlyTheRipePitcherBaseCanBecomeASprout() {
+        var sprout = Blocks.PITCHER_CROP.defaultBlockState();
+        var ripe = sprout.setValue(PitcherCropBlock.AGE, PitcherCropBlock.MAX_AGE);
+        assertNull(CropHarvest.replant(sprout.setValue(PitcherCropBlock.AGE, 3)));
+        assertNull(CropHarvest.replant(ripe.setValue(PitcherCropBlock.HALF, DoubleBlockHalf.UPPER)));
+        assertEquals(sprout, CropHarvest.replant(ripe));
     }
 
     @Test void preferMainHoeThenOffhandHoeAndOtherwiseMain() {

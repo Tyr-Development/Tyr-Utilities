@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:torchflower_crop",
+    { "id": "#harvest_with_ease:blacklist", "required": false },
     { "id": "farm_and_charm:strawberry_crop", "required": false }
   ]
 }
