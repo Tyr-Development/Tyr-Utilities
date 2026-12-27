@@ -374,6 +374,22 @@
       "publisherHashes": {
         "sha1": "e59b68dd85b92ebbdbde478ea4e52fdb8b84c9d0"
       }
+    },
+    {
+      "slug": "corail-tombstone",
+      "filename": "tombstone-neoforge-1.21.1-9.5.6.jar",
+      "algorithm": "sha512",
+      "digest": "c987d0321bf9c38107c33882c23761963c2a76bd6b24baf24b83ae846efd56d8f29ecb9bec8a80092f1624910ed10d2b7e3d07cf2dde3984524fb65d894a539c",
+      "urls": [
+        "https://cdn.modrinth.com/data/YT5K34AB/versions/e68NhQJm/tombstone-neoforge-1.21.1-9.5.6.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "fa38a847f8ac5a7f8c236b03f9f4f7a2c38f6544",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "0abdb302748e7910e20c78a0329fac29e263d965",
+        "path": "mods/corail-tombstone.pw.toml"
+      }
     }
   ]
 }

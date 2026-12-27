@@ -36,7 +36,8 @@ class ExactProviderMixinPluginTest {
     @Test void allDeclaredFeatureGatesRejectMissingOrDifferentVersions() {
         for (var plugin : java.util.List.of(new FlasksMixinPlugin(), new QshopMixinPlugin(),
                 new StorageMixinPlugin(), new CharmsMixinPlugin(), new CaptureMixinPlugin(),
-                new InventoryBookMixinPlugin(), new PearlMixinPlugin(), new AkashicMixinPlugin())) {
+                new InventoryBookMixinPlugin(), new PearlMixinPlugin(), new AkashicMixinPlugin(),
+                new SpellbookRecoveryMixinPlugin())) {
             for (var required : plugin.requirements().values()) {
                 assertTrue(ExactProviderMixinPlugin.supports(required, required));
                 for (String id : required.keySet()) {
@@ -49,6 +50,10 @@ class ExactProviderMixinPluginTest {
                 }
             }
         }
+    }
+    @Test void spellbookRecoveryRequiresBothExactNativeProviders() {
+        assertEquals(Map.of("TombstoneSpellbookMixin", Map.of("tombstone", "9.5.6", "curios", "9.6.1+1.21.1")),
+            new SpellbookRecoveryMixinPlugin().requirements());
     }
     @Test void pearlHookOnlyAppliesToTheReviewedProvider() {
         assertEquals(Map.of("BackportPearlTicketMixin", Map.of("vanillabackport", "1.2.2")),

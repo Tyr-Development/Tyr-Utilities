@@ -86,6 +86,22 @@ def loader_versions(path):
 
 # Original donor ABI assertions adapted to standalone provider paths.
 TARGETS = {
+    "corail-tombstone": {
+        "ovh.corail.tombstone.compatibility.CompatibilityCurio": [
+            "private boolean autoEquip(",
+            "(Ltop/theillusivec4/curios/api/type/inventory/ICurioStacksHandler;Lnet/minecraft/world/item/ItemStack;)Z",
+            "IDynamicStackHandler.isItemValid:", "IDynamicStackHandler.setStackInSlot:",
+            "ItemStackHandler.setStackInSlot:"],
+        "ovh.corail.tombstone.helper.InventoryHelper": ["CompatibilityCurio.autoEquip:", "curioAutoEquip:"],
+    },
+    "curios": {
+        "top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler": [
+            "getIdentifier();", "getActiveStates();", "getStacks();", "getSlots();"],
+        "top.theillusivec4.curios.common.inventory.DynamicStackHandler": [
+            "isItemValid(int, net.minecraft.world.item.ItemStack)", "CurioCanEquipEvent.getEquipResult:"],
+        "top.theillusivec4.curios.common.capability.CurioInventoryCapability": [
+            "findCurio(java.lang.String, int, boolean)", "ICurioStacksHandler.getActiveStates:"],
+    },
     "pastel": {
         "earth.terrarium.pastel.loot.modifiers.NightArcheologyModifier": [
             "ExtraCodecs.RESOURCE_PATH_CODEC", "PastelBlocks.WEEPING_GALA_SPRIG",
