@@ -26,6 +26,23 @@
       }
     },
     {
+      "slug": "ftb-library-forge",
+      "filename": "ftb-library-neoforge-2101.1.40.jar",
+      "algorithm": "sha512",
+      "digest": "e8c6b9670b8fbf20b3e7fde910ed7b3b5a6827180a3373bab3041e6f764a32e8048cbfaed66bc3bea8ace0ba8fd6bf60289ec00e68054c6505ab80a0b11168a1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9650/381/ftb-library-neoforge-2101.1.40.jar",
+        "https://edge.forgecdn.net/files/9650/381/ftb-library-neoforge-2101.1.40.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "60738870baa780d20e1635bab1c2cd78eccaa9ed",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "0abdb302748e7910e20c78a0329fac29e263d965",
+        "path": "mods/ftb-library-forge.pw.toml"
+      }
+    },
+    {
       "slug": "pastel",
       "filename": "Pastel-1.1.5.5.jar",
       "algorithm": "sha256",
