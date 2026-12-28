@@ -20,6 +20,7 @@ The switches below use `tyr-utilities-compatibility.toml` (common config) and de
 
 | Switch | Behavior |
 |---|---|
+| `smartKeepXp` | On for Corail Tombstone 9.5.6 with Smart Keep Inventory 1.21.1-1.0.1-neoforge. Leave XP restoration to Smart Keep for deaths matching its experience rules. Inventory-only rules leave XP loss and PvP transfers unchanged. |
 | `spellbookRecovery` | On by default for Tombstone 9.5.6 with Curios 9.6.1+1.21.1. Recover tagged books in the first eligible active spellbook slot. [Evidence and checks](docs/SPELLBOOK-RECOVERY.md) |
 | `akashicBookIsolation` | Akashic Tome 1.8-30. Give the selected manual its own stack so extraction cannot invalidate equipment snapshots. |
 | `inventoryBookFix` | Client only. Prevents the transparent Improvable Skills 21.0.2 inventory button from hiding pending tooltip text. Keeps the separately drawn icon and click target. |

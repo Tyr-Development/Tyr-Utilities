@@ -48,6 +48,8 @@ config="tyr_utilities_pastel.mixins.json"
 [[mixins]]
 config="tyr_utilities_spellbook_recovery.mixins.json"
 [[mixins]]
+config="tyr_utilities_smart_keep_xp.mixins.json"
+[[mixins]]
 config="tyr_utilities_drops.mixins.json"
 [[mixins]]
 config="tyr_utilities_leaves.mixins.json"
