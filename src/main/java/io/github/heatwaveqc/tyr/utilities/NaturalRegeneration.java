@@ -99,7 +99,10 @@ public final class NaturalRegeneration {
             if (!stack.is(group.items)) continue;
             double chance = group.chance.get();
             if (chance <= 0) return;
-            for (var pos : sites(drop.blockPosition(), DISPERSAL_RADIUS.get(), stack.getCount())) {
+            // On farmland or soul sand the drop and its support share a block position.
+            var center = drop.blockPosition();
+            if (drop.isSupportedBy(center)) center = center.above();
+            for (var pos : sites(center, DISPERSAL_RADIUS.get(), stack.getCount())) {
                 if (drop.isRemoved() || drop.getItem() != stack || stack.isEmpty()) break;
                 if (chance >= 1 || level.random.nextDouble() < chance) place(drop, level, pos, stack, block);
             }
