@@ -7,7 +7,7 @@ public final class CompatibilityConfig {
     public static boolean feysythia() { return !SPEC.isLoaded() || FEYSYTHIA.get(); }
 
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS, AKASHIC_COPY, CULTIST_LOOT, PASTEL_BRUSHING, SPELLBOOK_RECOVERY;
+    private static final ModConfigSpec.BooleanValue FLASK, QSHOP, STORAGE, GOETY, CHARM_RECIPE, CHARM_REPAIR, EVILCRAFT, RELIQUARY, INVENTORY_BOOK, PEARL_TICKETS, AKASHIC_COPY, CULTIST_LOOT, PASTEL_BRUSHING, SPELLBOOK_RECOVERY, SMART_KEEP_XP;
     static {
         var b = new ModConfigSpec.Builder();
         FEYSYTHIA = b.comment("Craft Feysythia with a regular Fey Gem and stop after one fill on supported versions. Restart after changing.")
@@ -30,10 +30,13 @@ public final class CompatibilityConfig {
                 .define("cultistOminousLoot", true);
         PASTEL_BRUSHING = b.comment("Restore Pastel 1.1.5.5 archaeology bonuses on completed brushes. Restart after changing.")
                 .define("pastelBrushing", true);
+        SMART_KEEP_XP = b.comment("Respect Smart Keep XP protection when Corail records death experience.")
+                .define("smartKeepXp", true);
         SPELLBOOK_RECOVERY = b.comment("Recover tagged spellbooks into the first active, empty, eligible spellbook slot on supported Tombstone and Curios versions.")
                 .define("spellbookRecovery", true);
         SPEC = b.build();
     }
+    public static boolean smartKeepXp() { return SPEC.isLoaded() && SMART_KEEP_XP.get(); }
     public static boolean spellbookRecovery() { return SPEC.isLoaded() && SPELLBOOK_RECOVERY.get(); }
     public static boolean pastelBrushing() { return !SPEC.isLoaded() || PASTEL_BRUSHING.get(); }
     public static boolean cultistOminousLoot() { return !SPEC.isLoaded() || CULTIST_LOOT.get(); }

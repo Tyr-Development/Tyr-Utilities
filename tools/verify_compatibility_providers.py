@@ -86,7 +86,13 @@ def loader_versions(path):
 
 # Original donor ABI assertions adapted to standalone provider paths.
 TARGETS = {
+    "smart-keep-inventory": {
+        "io.github.flemmli97.smartkeepinventory.data.ConditionsManager": [
+            "getInstance()", "(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/resources/ResourceLocation;)Z"],
+    },
     "corail-tombstone": {
+        "ovh.corail.tombstone.helper.DeathHandler": [
+            "onPlayerDead(", "storeExperience:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/damagesource/DamageSource;ZLnet/minecraft/nbt/CompoundTag;)V"],
         "ovh.corail.tombstone.compatibility.CompatibilityCurio": [
             "private boolean autoEquip(",
             "(Ltop/theillusivec4/curios/api/type/inventory/ICurioStacksHandler;Lnet/minecraft/world/item/ItemStack;)Z",

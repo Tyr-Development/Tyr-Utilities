@@ -407,6 +407,22 @@
         "commit": "0abdb302748e7910e20c78a0329fac29e263d965",
         "path": "mods/corail-tombstone.pw.toml"
       }
+    },
+    {
+      "slug": "smart-keep-inventory",
+      "filename": "smart_keep_inventory-1.21.1-1.0.1-neoforge.jar",
+      "algorithm": "sha512",
+      "digest": "c9db787e4f4a18bcc659b24e80c63232ac7919dc426fe27952de6f06a31fc67a282c5c50108de18a269411bfc6c8378c220683d0cb2859d83199504c250ac208",
+      "urls": [
+        "https://cdn.modrinth.com/data/qeGAjqzW/versions/JqVOLkFB/smart_keep_inventory-1.21.1-1.0.1-neoforge.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "4a96192a0ce13e159cf915453d9e883f9fa38476",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "0abdb302748e7910e20c78a0329fac29e263d965",
+        "path": "mods/smart-keep-inventory.pw.toml"
+      }
     }
   ]
 }
