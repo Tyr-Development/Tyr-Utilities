@@ -90,4 +90,20 @@ class ExactProviderMixinPluginTest {
             assertFalse(ExactProviderMixinPlugin.supports(required, Map.of("botania", "3.0.1")));
         }
     }
+    @Test void psiMenusRequireTheirOwnReviewedVersions() {
+        var gates = new PsiAssemblerMixinPlugin().requirements();
+        var nativePsi = Map.of("psi", "1.21.1-110");
+        var both = Map.of("psi", "1.21.1-110", "psitweaks", "1.21.1-0.10.10-hotfix");
+        for (var name : java.util.List.of("PsiAssemblerMixin", "PsiAssemblerOutputMixin", "PortablePsiAssemblerMixin")) {
+            var required = gates.get(name);
+            assertTrue(ExactProviderMixinPlugin.supports(required, both));
+            assertFalse(ExactProviderMixinPlugin.supports(required, Map.of()));
+            assertFalse(ExactProviderMixinPlugin.supports(required, Map.of("psi", "1.21.1-111", "psitweaks", both.get("psitweaks"))));
+        }
+        assertTrue(ExactProviderMixinPlugin.supports(gates.get("PsiAssemblerMixin"), nativePsi));
+        assertTrue(ExactProviderMixinPlugin.supports(gates.get("PsiAssemblerOutputMixin"), nativePsi));
+        var portable = gates.get("PortablePsiAssemblerMixin");
+        assertFalse(ExactProviderMixinPlugin.supports(portable, nativePsi));
+        assertFalse(ExactProviderMixinPlugin.supports(portable, Map.of("psi", nativePsi.get("psi"), "psitweaks", "unknown")));
+    }
 }

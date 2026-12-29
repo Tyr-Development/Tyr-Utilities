@@ -423,6 +423,38 @@
         "commit": "0abdb302748e7910e20c78a0329fac29e263d965",
         "path": "mods/smart-keep-inventory.pw.toml"
       }
+    },
+    {
+      "slug": "psi",
+      "filename": "Psi-neoforge-1.21.1-110.jar",
+      "algorithm": "sha512",
+      "digest": "2bbe6b40f230cd495a5342db61fb5a6c2a4d03fda0ee5fe0a21d8b7ccc8494d1d3e7fa5f54236d5f90cbe78a8bb75c27e3bb9cd9b85e4b6eed67aa976ffe857a",
+      "urls": [
+        "https://cdn.modrinth.com/data/pOeA0exL/versions/j9TFdTKC/Psi-neoforge-1.21.1-110.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "6ffd123b44f45fc886d6704158d2578f80ae6416",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "0abdb302748e7910e20c78a0329fac29e263d965",
+        "path": "mods/psi.pw.toml"
+      }
+    },
+    {
+      "slug": "psitweaks",
+      "filename": "psitweaks-1.21.1-0.10.10-hotfix.jar",
+      "algorithm": "sha512",
+      "digest": "22800c1ec3a29c6b246dc0e56e0621b28f7a5ac17f13bdbdb88dfac9ff1b17b32860145fa3139fd063e0139f7847ff43ec8d1522b558cb8ae371cb0b8b7bf33e",
+      "urls": [
+        "https://cdn.modrinth.com/data/pwmvTzDk/versions/sazDcHZZ/psitweaks-1.21.1-0.10.10-hotfix.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "666502897b8409d7a824d7df4b93a037291a8456",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "0abdb302748e7910e20c78a0329fac29e263d965",
+        "path": "mods/psitweaks.pw.toml"
+      }
     }
   ]
 }
