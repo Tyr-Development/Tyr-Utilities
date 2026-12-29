@@ -86,6 +86,29 @@ def loader_versions(path):
 
 # Original donor ABI assertions adapted to standalone provider paths.
 TARGETS = {
+    "psi": {
+        "vazkii.psi.common.block.tile.container.ContainerCADAssembler": [
+            "class vazkii/psi/common/block/tile/container/slot/SlotCADOutput",
+            "net/minecraft/world/inventory/Slot.\"<init>\":(Lnet/minecraft/world/Container;III)V",
+            "class vazkii/psi/common/block/tile/container/slot/SlotSocketable"
+        ],
+        "vazkii.psi.common.block.tile.TileCADAssembler": [
+            "getCachedCAD(",
+            "ItemStack.isEmpty:()Z",
+            "canPlaceItem("
+        ],
+        "vazkii.psi.common.block.tile.container.slot.ValidatorSlot": [
+            "(Lnet/minecraft/world/Container;III)V",
+            "Container.canPlaceItem:"
+        ]
+    },
+    "psitweaks": {
+        "com.moratan251.psitweaks.common.menu.PortableCADAssemblerMenu": [
+            "class vazkii/psi/common/block/tile/container/slot/SlotCADOutput",
+            "net/minecraft/world/inventory/Slot.\"<init>\":(Lnet/minecraft/world/Container;III)V",
+            "class vazkii/psi/common/block/tile/container/slot/SlotSocketable"
+        ]
+    },
     "smart-keep-inventory": {
         "io.github.flemmli97.smartkeepinventory.data.ConditionsManager": [
             "getInstance()", "(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/resources/ResourceLocation;)Z"],
