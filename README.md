@@ -21,6 +21,7 @@ The switches below use `tyr-utilities-compatibility.toml` (common config) and de
 | Switch | Behavior |
 |---|---|
 | `psiAssembler` | On for Psi 1.21.1-110, including the portable menu on PsiTweaks 1.21.1-0.10.10-hotfix. Put finished CADs in the socketable slot. Remove any misplaced parts from saved assemblers to restore crafting. |
+| `conditionalKeep` | Off by default. Use [per-death retention rules](docs/CONDITIONAL-KEEP.md) when Smart Keep is absent. |
 | `smartKeepXp` | On for Corail Tombstone 9.5.6 with Smart Keep Inventory 1.21.1-1.0.1-neoforge. Leave XP restoration to Smart Keep for deaths matching its experience rules. Inventory-only rules leave XP loss and PvP transfers unchanged. |
 | `spellbookRecovery` | On by default for Tombstone 9.5.6 with Curios 9.6.1+1.21.1. Recover tagged books in the first eligible active spellbook slot. [Evidence and checks](docs/SPELLBOOK-RECOVERY.md) |
 | `akashicBookIsolation` | Akashic Tome 1.8-30. Give the selected manual its own stack so extraction cannot invalidate equipment snapshots. |

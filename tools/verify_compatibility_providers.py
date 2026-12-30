@@ -114,6 +114,10 @@ TARGETS = {
             "getInstance()", "(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/resources/ResourceLocation;)Z"],
     },
     "corail-tombstone": {
+        "ovh.corail.tombstone.event.EventHandler": [
+            "onHandleSoulbound(net.neoforged.neoforge.event.entity.living.LivingDropsEvent)",
+            "onDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent)",
+            "Helper.isRuleKeepInventory:(Lnet/minecraft/world/entity/Entity;)Z"],
         "ovh.corail.tombstone.helper.DeathHandler": [
             "onPlayerDead(", "storeExperience:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/damagesource/DamageSource;ZLnet/minecraft/nbt/CompoundTag;)V"],
         "ovh.corail.tombstone.compatibility.CompatibilityCurio": [
@@ -124,6 +128,9 @@ TARGETS = {
         "ovh.corail.tombstone.helper.InventoryHelper": ["CompatibilityCurio.autoEquip:", "curioAutoEquip:"],
     },
     "curios": {
+        "top.theillusivec4.curios.common.event.CuriosEventHandler": [
+            "lambda$playerDrops$14(net.neoforged.neoforge.event.entity.living.LivingDropsEvent, net.minecraft.world.entity.LivingEntity,",
+            "GameRules.RULE_KEEPINVENTORY:", "GameRules.getBoolean:(Lnet/minecraft/world/level/GameRules$Key;)Z"],
         "top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler": [
             "getIdentifier();", "getActiveStates();", "getStacks();", "getSlots();"],
         "top.theillusivec4.curios.common.inventory.DynamicStackHandler": [

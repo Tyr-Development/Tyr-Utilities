@@ -3,6 +3,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Compatibility features; keep client and server common config aligned. */
 public final class CompatibilityConfig {
     private CompatibilityConfig() {}
+    private static final ModConfigSpec.BooleanValue CONDITIONAL_KEEP;
+    public static boolean conditionalKeep() { return SPEC.isLoaded() && CONDITIONAL_KEEP.get(); }
     private static final ModConfigSpec.BooleanValue FEYSYTHIA;
     public static boolean feysythia() { return !SPEC.isLoaded() || FEYSYTHIA.get(); }
 
@@ -32,6 +34,8 @@ public final class CompatibilityConfig {
                 .define("pastelBrushing", true);
         PSI_ASSEMBLER = b.comment("Check CAD components in supported Psi and PsiTweaks assemblers.")
                 .define("psiAssembler", true);
+        CONDITIONAL_KEEP = b.comment("Honor inventory and XP death predicates when Smart Keep is absent. Restart after changing.")
+                .define("conditionalKeep", false);
         SMART_KEEP_XP = b.comment("Respect Smart Keep XP protection when Corail records death experience.")
                 .define("smartKeepXp", true);
         SPELLBOOK_RECOVERY = b.comment("Recover tagged spellbooks into the first active, empty, eligible spellbook slot on supported Tombstone and Curios versions.")

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.heatwaveqc.tyr.utilities.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "KeepPlayerMixin",
+    "KeepDropMixin",
+    "KeepCuriosMixin",
+    "KeepGraveMixin",
+    "KeepExperienceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "io.github.heatwaveqc.tyr.utilities.compatgate.ConditionalKeepMixinPlugin"
+}
