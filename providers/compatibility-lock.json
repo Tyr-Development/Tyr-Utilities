@@ -325,7 +325,7 @@
       "urls": [
         "https://cdn.modrinth.com/data/sbJh4AZw/versions/SFDVXWYt/occultism-1.21.1-neoforge-1.227.0.jar"
       ],
-      "compile": false,
+      "compile": true,
       "sourceBlob": "2069808bbd7c5eef2e753e6bd1eddef666f2594a"
     },
     {

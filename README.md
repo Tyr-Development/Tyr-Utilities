@@ -191,3 +191,11 @@ C1 audit run 46222062431: 245768 deep air and 1435 lava, all six gates passed.
 Production native test checks transformed picker with exact pins, no server boot.
 C3 and Tectonic-only matched surface control remain separate QA obligations.
 See #837 and #864. Integrate the same tmm_safe_spawn module, not the audit JAR.
+
+### Enchanted candle rituals
+
+With Occultism 1.227.0 and Hexerei 0.5.0.3 installed on both sides, a pack can opt in by supplying an Occultism ritual recipe. Utilities adds no recipe or item of its own. Keep the filename `hexerei-0.5.0.3.jar` because this release identifies itself to the loader as 0.5.
+
+Set `ritual_type` to `tmm_safe_spawn:eternal_candle`. Include exactly one `tmm_safe_spawn:enchanted_candle` ingredient with an `example` holding the display candle’s custom data. The recipe defines its own pentacle, activation, cost and preview. An active potion, growth or sunshine effect and a valid layer are required. Plain and already eternal candles are ineligible.
+
+The native craft ritual handles consumption and delivery. The actual candle supplies every component on the single output. Only the first present glow, herb, swirl or base layer’s melting multiplier changes to zero. Check both world drops and overhead bowl collection, then confirm the candle survives a full burn interval, breaking, placement and a save reload.
