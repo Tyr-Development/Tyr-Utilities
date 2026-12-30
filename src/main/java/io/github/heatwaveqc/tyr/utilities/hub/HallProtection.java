@@ -34,6 +34,11 @@ public final class HallProtection {
 
     @SubscribeEvent
     public static void interact(PlayerInteractEvent.RightClickBlock event) {
+        var hub = WelcomeHub.active;
+        if (hub != null && hub.level == event.getLevel() && hub.inside(event.getPos())) {
+            String message = hub.sign(event.getPos());
+            if (message != null) event.getEntity().displayClientMessage(net.minecraft.network.chat.Component.literal(message),true);
+        }
         if (WelcomeHub.veto(event.getLevel(),event.getPos()) ||
             (event.getFace() != null && WelcomeHub.veto(event.getLevel(),event.getPos().relative(event.getFace()))))
             event.setCanceled(true);
@@ -49,6 +54,11 @@ public final class HallProtection {
     public static void piston(PistonEvent.Pre event) {
         var hub = WelcomeHub.active;
         if (hub == null || hub.level != event.getLevel()) return;
+        var piston = event.getPos();
+        var center = hub.data.center;
+        int reach = hub.data.radius+14;
+        if (Math.abs(center.getX()-piston.getX()) > reach || Math.abs(center.getZ()-piston.getZ()) > reach ||
+            piston.getY() < center.getY()-14 || piston.getY() > center.getY()+HallPlan.ROOF+17) return;
         var helper = event.getStructureHelper();
         if (hub.protectedAt(event.getFaceOffsetPos()) || helper != null && helper.resolve() &&
                 (helper.getToDestroy().stream().anyMatch(hub::protectedAt) ||

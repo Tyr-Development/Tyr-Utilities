@@ -45,14 +45,16 @@ public final class WelcomeHub {
     private final HubSurvey survey;
     private final Map<BlockPos, String> doors = new HashMap<>();
     private final Map<String, HallPlan.Bay> bays = new HashMap<>();
+    private final Set<String> caves;
     private final Set<BlockPos> platforms = new HashSet<>();
     private final Set<String> offline = new HashSet<>();
     private long lastLoad = -100;
     private String installing;
 
-    private WelcomeHub(ServerLevel level, HubOptions options, HallPlan plan, HubData data) {
+    private WelcomeHub(ServerLevel level, HubOptions options, HallPlan plan, HubData data, Set<String> caves) {
         this.level = level;
         this.options = options;
+        this.caves = Set.copyOf(caves);
         this.data = data;
         for (var bay : plan.bays()) {
             var feet = WelcomeHall.feet(data.center,bay);
@@ -97,9 +99,16 @@ public final class WelcomeHub {
             var source = generator.getBiomeSource();
             String key = generator.getClass().getName() + "/" + source.getClass().getName() + "/"
                 + level.getMinBuildHeight() + "/" + level.getMaxBuildHeight() + "/" + level.getSeaLevel()
-                + "/" + options.rings() + "/" + options.strideChunks() + "/" + options.caves().stream().sorted().toList();
+                + "/" + options.rings() + "/" + options.strideChunks();
+            Set<String> caves = new HashSet<>(options.caves());
             List<String> ids = new ArrayList<>();
-            for (var biome : source.possibleBiomes()) ids.add(biome.unwrapKey().orElseThrow().location().toString());
+            for (var biome : source.possibleBiomes()) {
+                var id = biome.unwrapKey().orElseThrow().location().toString();
+                ids.add(id);
+                if (biome.is(net.neoforged.neoforge.common.Tags.Biomes.IS_CAVE) ||
+                        biome.is(net.neoforged.neoforge.common.Tags.Biomes.IS_UNDERGROUND)) caves.add(id);
+            }
+            key += "/" + caves.stream().sorted().toList();
             if (ids.isEmpty()) throw new IllegalStateException("Empty effective Overworld biome roster");
             if (ids.contains(Landing.WARM)) ids.add(Landing.COAST);
             ids.sort(String::compareTo);
@@ -121,7 +130,7 @@ public final class WelcomeHub {
                 LOG.error("Welcome hall source, grid or roster changed. Routing held for administrator review.");
                 return;
             }
-            active = new WelcomeHub(level,options,plan,data);
+            active = new WelcomeHub(level,options,plan,data,caves);
             LOG.info("Welcome hall at {}, {} doors. {}", data.center, ids.size(), active.summary());
         } catch (IOException | RuntimeException | LinkageError failure) {
             LOG.error("Welcome hall unavailable. Retaining existing spawn.", failure);
@@ -151,8 +160,15 @@ public final class WelcomeHub {
     }
 
     boolean needed(String id) { return bays.containsKey(id) && !data.destinations.containsKey(id); }
-    boolean cave(String id) { return options.caves().contains(id); }
-    boolean needsCave() { return options.caves().stream().anyMatch(this::needed); }
+    boolean cave(String id) { return caves.contains(id); }
+    boolean needsCave() { return caves.stream().anyMatch(this::needed); }
+
+    String sign(BlockPos pos) {
+        var id = doors.get(pos.below(3));
+        if (id == null) return null;
+        if (offline.contains(id)) return id + " · frame fault";
+        return id + (needed(id) ? " · still searching or outside search limit" : " · ready, one way");
+    }
 
     private boolean activate(String id) {
         var bay = bays.get(id);
@@ -188,7 +204,7 @@ public final class WelcomeHub {
 
     private String summary() {
         return "Overworld " + data.destinations.size() + "/" + data.roster.size() + " verified, " +
-            data.frontier + " columns, " + data.probes + " probes, " + data.chunks + " chunk requests, " +
+            data.frontier + " columns, " + data.probes + " probes, " + data.chunks + " chunk requests, " + data.timeouts + " timeouts (use /tyrhub retry), " +
             data.workNanos/1000000 + " ms total, " + data.maxNanos/1000 + " µs peak survey tick";
     }
 

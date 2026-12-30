@@ -18,7 +18,7 @@ final class HubData extends SavedData {
     BlockPos center;
     String generator;
     long seed;
-    int radius, frontier, chunks;
+    int radius, frontier, chunks, timeouts;
     long probes, workNanos, maxNanos;
     List<String> roster;
     final java.util.Set<String> platforms = new java.util.HashSet<>();
@@ -32,6 +32,7 @@ final class HubData extends SavedData {
         data.radius = tag.getInt("radius");
         data.frontier = tag.getInt("frontier");
         data.chunks = tag.getInt("chunks");
+        data.timeouts = tag.getInt("timeouts");
         data.probes = tag.getLong("probes");
         data.workNanos = tag.getLong("workNanos");
         data.maxNanos = tag.getLong("maxNanos");
@@ -49,6 +50,7 @@ final class HubData extends SavedData {
         tag.putInt("radius", radius);
         tag.putInt("frontier", frontier);
         tag.putInt("chunks", chunks);
+        tag.putInt("timeouts", timeouts);
         tag.putLong("probes", probes);
         tag.putLong("workNanos", workNanos);
         tag.putLong("maxNanos", maxNanos);

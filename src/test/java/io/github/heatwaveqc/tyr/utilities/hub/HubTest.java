@@ -61,6 +61,20 @@ class HubTest {
         }
     }
 
+    @Test void preferLocalInteriorAndIncludeCaveCeiling() {
+        var center = new BlockPos(8,-20,8);
+        assertEquals(5,Landing.depth(center,false, p -> true));
+        assertEquals(2,Landing.depth(center,false, p -> p.getX() <= 10));
+        assertEquals(1,Landing.depth(center,true, p -> p.getY() < -18));
+        assertEquals(5,Landing.depth(center,false, p -> p.getY() < -18));
+        for (int x = 4; x <= 11; x++) {
+            Landing.depth(new BlockPos(x,-48,8), true, test -> {
+                assertTrue(test.getX() >= 2 && test.getX() <= 13);
+                return true;
+            });
+        }
+    }
+
     @Test void savedCheckpointRetainsCaveAndPlatformWithoutTickets() {
         var data = new HubData();
         data.center = new BlockPos(3,126,-234);

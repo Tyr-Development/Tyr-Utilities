@@ -36,7 +36,10 @@ Step over the rim only with your own fall protection. The hub grants no powers.
 The footprint grows only for an oversized roster, up to maxRadius. Over-capacity fails explicitly.
 Every door has its own label. The warm-ocean entry intentionally starts offshore, with a separate
 dry coastal choice. The nearest verified sample found by the bounded grid is not the global nearest.
-The local center-first search checks a small patch, not an exact geometric centroid.
+Within the sampled chunk, prefer the safe candidate with the longest matching cross in all four
+directions, including up and down for caves, up to five blocks. This estimates local interior
+distance, not a geometric centroid. Common cave and underground tags supplement the profile.
+Right-click a doorway sign to read a long registry ID in full. The roof has a fall warning.
 
 The survey samples vertical noise columns on the server thread, in order of horizontal distance.
 An eligible prospect may request one expiring chunk ticket. Only generated interior cells are eligible.

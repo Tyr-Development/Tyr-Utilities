@@ -79,6 +79,10 @@ final class WelcomeHall {
             blocks.put(origin.offset(2,y,1), y%4 == 0 ? light : floor);
             blocks.put(origin.offset(2,y,2), Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH));
         }
+        BlockPos beacon = origin.offset(2,HallPlan.ROOF+2,1);
+        blocks.put(beacon.below(), trim);
+        blocks.put(beacon, light);
+        blocks.put(beacon.south(),Blocks.OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, Direction.SOUTH));
         for (HallPlan.Bay bay : plan.bays()) {
             BlockPos p = feet(origin, bay);
             blocks.put(p.below(), frame);
@@ -102,6 +106,14 @@ final class WelcomeHall {
                     throw new IllegalStateException("Failed placement at " + entry.getKey());
             }
             for (var bay : plan.bays()) label(level, origin, bay, "Searching");
+            if (level.getBlockEntity(beacon.south()) instanceof SignBlockEntity warning) {
+                warning.setText(new SignText().setMessage(0,Component.literal("Launch deck"))
+                    .setMessage(1, Component.literal("Fall hazard"))
+                    .setMessage(2, Component.literal("No wings?"))
+                    .setMessage(3, Component.literal("Use portals")),true);
+                warning.setWaxed(true);
+                warning.setChanged();
+            }
         } catch (RuntimeException failure) {
             // Every reserved point was air when this server-thread transaction began.
             for (BlockPos p : blocks.keySet()) level.setBlock(p, Blocks.AIR.defaultBlockState(), 18);
@@ -114,7 +126,7 @@ final class WelcomeHall {
         if (!(level.getBlockEntity(p) instanceof SignBlockEntity sign))
             throw new IllegalStateException("Missing doorway sign at " + p);
         String id = bay.id();
-        SignText text = new SignText().setHasGlowingText(true);
+        SignText text = new SignText().setColor(net.minecraft.world.item.DyeColor.WHITE).setHasGlowingText(true);
         for (int i = 0; i < 3; i++) {
             String line = id.substring(Math.min(i*13,id.length()),Math.min(i*13+13,id.length()));
             text = text.setMessage(i,Component.literal(line));

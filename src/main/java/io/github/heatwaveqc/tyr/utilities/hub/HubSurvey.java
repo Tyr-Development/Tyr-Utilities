@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 final class HubSurvey {
     private static final TicketType<ChunkPos> PROBE = TicketType.create("tyr_hub",
         Comparator.comparingLong((ChunkPos p) -> p.toLong()), 240);
-    private static final int[] OFFSETS = {0, -2, 2, -4, 4, -3, 3, -1, 1};
+    private static final int[] OFFSETS = {0, -2, 2, -4, -3, 3, -1, 1};
     private final WelcomeHub hub;
     private final ServerLevel level;
     private final HubData data;
@@ -23,6 +23,9 @@ final class HubSurvey {
     private ChunkPos ticket;
     private boolean underground;
     private boolean done;
+    private record Candidate(BlockPos pos, int depth) {}
+    private final java.util.Map<String,Candidate> best = new java.util.LinkedHashMap<>();
+    private boolean draining;
 
     HubSurvey(WelcomeHub hub) {
         this.hub = hub;
@@ -36,6 +39,8 @@ final class HubSurvey {
         if (ticket != null) level.getChunkSource().removeRegionTicket(PROBE,ticket,0,ticket);
         ticket = null;
         wait = 0;
+        best.clear();
+        draining = false;
     }
 
     private void next() {
@@ -72,11 +77,27 @@ final class HubSurvey {
             if (ticket == null) {
                 if (sample()) break;
             } else {
-                if (i == 0 && ++wait >= 200) { next(); break; }
+                if (i == 0 && ++wait >= 200) {
+                    data.timeouts++;
+                    next();
+                    break;
+                }
                 if (level.getChunkSource().getChunkNow(ticket.x,ticket.z) == null) {
                     break;
                 }
-                if (inspect()) break;
+                if (draining) {
+                    if (!best.isEmpty()) {
+                        String id = best.keySet().iterator().next();
+                        var p = best.remove(id).pos();
+                        if (Landing.safe(level,p,id,hub.cave(id),true)) hub.accept(id,p);
+                        break;
+                    }
+                    draining = false;
+                    if (!underground && hub.needsCave()) {
+                        underground = true;
+                        cell = 0;
+                    } else next();
+                } else inspect();
             }
         }
         long elapsed = System.nanoTime()-start;
@@ -111,7 +132,7 @@ final class HubSurvey {
     }
 
     /** Search interior first. Include neighboring dry coast, then actual subterranean air pockets. */
-    private boolean inspect() {
+    private void inspect() {
         int width = underground ? 3 : OFFSETS.length;
         int x = ticket.getMiddleBlockX() + OFFSETS[cell % width];
         int z = ticket.getMiddleBlockZ() + OFFSETS[cell / width];
@@ -120,26 +141,21 @@ final class HubSurvey {
         else if (y >= top) y = top-3;
         BlockPos p = new BlockPos(x,y,z);
         data.probes++;
-        boolean found = false;
         if (y > level.getMinBuildHeight() && y+1 < level.getMaxBuildHeight() && Landing.clear(level,p)) {
             String id = Landing.biome(level,p);
             if (hub.needed(id) && hub.cave(id) == underground && Landing.safe(level,p,id,underground,true)) {
-                found = hub.accept(id,p);
+                int depth = Landing.depth(p, underground, test -> test.getY() >= level.getMinBuildHeight() &&
+                    test.getY() < level.getMaxBuildHeight() && id.equals(Landing.biome(level,test)));
+                var previous = best.get(id);
+                if (previous == null || previous.depth() < depth) best.put(id,new Candidate(p,depth));
             } else if (!underground && hub.needed(Landing.COAST) && Landing.safe(level,p,Landing.COAST,false,true)) {
-                found = hub.accept(Landing.COAST,p);
+                best.putIfAbsent(Landing.COAST,new Candidate(p,0));
             }
         }
         if (!underground || --y <= level.getMinBuildHeight()) {
             cell++;
             y = level.getMaxBuildHeight();
-            if (cell >= (underground ? 9 : OFFSETS.length*OFFSETS.length)) {
-                if (!underground && hub.needsCave()) {
-                    underground = true;
-                    cell = 0;
-                } else next();
-            }
+            if (cell >= width*width) draining = true;
         }
-        // Give each placement its own tick and don't monopolize a server turn.
-        return found;
     }
 }

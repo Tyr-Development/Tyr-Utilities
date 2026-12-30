@@ -32,12 +32,26 @@ final class Landing {
     }
 
     static boolean ocean(ServerLevel level, BlockPos p) {
-        return level.getBiome(p).is(BiomeTags.IS_OCEAN);
+        var biome = level.getBiome(p);
+        return biome.is(BiomeTags.IS_OCEAN) || biome.is(net.neoforged.neoforge.common.Tags.Biomes.IS_OCEAN);
     }
 
     private static boolean water(ServerLevel level, BlockPos p) {
         var state = level.getBlockState(p.below());
         return state.is(Blocks.WATER) && state.getFluidState().isSource() && clear(level,p);
+    }
+
+    /** Radius of the matching local cross. Never read a neighboring biome chunk, even through biome zoom. */
+    static int depth(BlockPos p, boolean cave, java.util.function.Predicate<BlockPos> matches) {
+        int margin = Math.min(Math.min((p.getX()&15)-2,13-(p.getX()&15)),
+                              Math.min((p.getZ()&15)-2,13-(p.getZ()&15)));
+        for (int d = 1; d <= margin; d++) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                if (!matches.test(p.relative(direction,d))) return d-1;
+            }
+            if (cave && (!matches.test(p.above(d)) || !matches.test(p.below(d)))) return d-1;
+        }
+        return margin;
     }
 
     /** Reject edges, columns without a way out and unsafe adjacent cells. */
