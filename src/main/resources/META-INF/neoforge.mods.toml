@@ -58,4 +58,6 @@ config="tyr_utilities_leaves.mixins.json"
 [[mixins]]
 config="tyr_utilities_foliage.mixins.json"
 [[mixins]]
+config="tyr_utilities_hub.mixins.json"
+[[mixins]]
 config="tyr_utilities_psi_assembler.mixins.json"
