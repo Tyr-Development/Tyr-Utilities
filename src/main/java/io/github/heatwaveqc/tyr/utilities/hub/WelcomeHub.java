@@ -260,8 +260,9 @@ public final class WelcomeHub {
     public static void respawn(PlayerRespawnPositionEvent event) {
         var hub = active;
         var transition = event.getDimensionTransition();
-        if (hub == null || transition != event.getOriginalDimensionTransition() || transition.newLevel() != hub.level
-            || (event.getEntity().getRespawnPosition() != null && !transition.missingRespawnBlock())
+        if (hub == null || !(event.getEntity() instanceof ServerPlayer player)
+            || transition != event.getOriginalDimensionTransition() || transition.newLevel() != hub.level
+            || (player.getRespawnPosition() != null && !transition.missingRespawnBlock())
             || !hub.arrivalSafe()) return;
         event.setDimensionTransition(new DimensionTransition(hub.level, Vec3.atBottomCenterOf(hub.data.center.above()),
             Vec3.ZERO,transition.yRot(),transition.xRot(),transition.missingRespawnBlock(),transition.postDimensionTransition()));
