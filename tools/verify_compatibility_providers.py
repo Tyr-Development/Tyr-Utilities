@@ -86,6 +86,16 @@ def loader_versions(path):
 
 # Original donor ABI assertions adapted to standalone provider paths.
 TARGETS = {
+    "ars-nouveau": {
+        "com.hollingsworth.arsnouveau.common.block.tile.PortalTile": [
+            "warp(net.minecraft.world.entity.Entity)", "tick()",
+            "teleportEntityTo:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/Vec2;)Lnet/minecraft/world/entity/Entity;",
+        ],
+        "com.hollingsworth.arsnouveau.common.block.PortalBlock": [
+            "trySpawnPortal(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, com.hollingsworth.arsnouveau.common.items.data.WarpScrollData, java.lang.String)",
+            "PortalTile.warp:", "PortalTile.entityQueue:",
+        ],
+    },
     "psi": {
         "vazkii.psi.common.block.tile.container.ContainerCADAssembler": [
             "class vazkii/psi/common/block/tile/container/slot/SlotCADOutput",

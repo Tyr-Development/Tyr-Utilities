@@ -425,6 +425,23 @@
       }
     },
     {
+      "slug": "ars-nouveau",
+      "filename": "ars_nouveau-1.21.1-5.14.0.jar",
+      "algorithm": "sha512",
+      "digest": "b0b378a1178cd339f0278cce2352a950300738510efb3070b9c91cd3df420948fd35f7c6a0dfec5937cb1f39680bf744b1936928054e130cb99ec670c73bf62a",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9924/713/ars_nouveau-1.21.1-5.14.0.jar",
+        "https://edge.forgecdn.net/files/9924/713/ars_nouveau-1.21.1-5.14.0.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "387105ccb1828f5822cab6712600ebe6e48b3c15",
+      "source": {
+        "repository": "Tyr-Development/Too-Much-Magic-Modpack",
+        "commit": "597555c07906801a2f1d3e42266d80efc0ec8d3b",
+        "path": "mods/ars-nouveau.pw.toml"
+      }
+    },
+    {
       "slug": "psi",
       "filename": "Psi-neoforge-1.21.1-110.jar",
       "algorithm": "sha512",
