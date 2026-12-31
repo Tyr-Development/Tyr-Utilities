@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.1.5-dev — welcome hub and optional compatibility utilities
 
-- Add optional Akashic Tome 1.8-30 book isolation for the equipment sync disconnect on manual extraction.
+- Add the opt-in floating welcome hall and permanent one-way Ars portal routing for fresh worlds (#36/#82); existing saves without a hub remain unchanged.
+- Preserve actual Hexerei candle effects through the Foliot ritual (#83).
+- Add independently configurable quality-of-life controls for durability, zoom, drop merging, leaf decay, crop harvesting, ecological regeneration, foliage targeting, light overlays and conditional death retention.
+- Add version-scoped Akashic Tome extraction isolation, Pastel brushing/Cultist loot/Feysythia fixes, Curios spellbook recovery, Smart Keep XP handling and Psi/PsiTweaks assembler repairs.
+- Actual integrated client/server gameplay, new and migrated world behavior, optional-provider settings and coordinated downstream configuration remain pending acceptance. This is a development artifact; no pack build or provider removal is implied.
 
 ## 0.1.4-dev — next TMM test build
 
